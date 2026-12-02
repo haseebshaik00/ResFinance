@@ -36,14 +36,8 @@ export function AuthCard({
     <section className="auth-card" data-state={state} aria-live="polite">
       <div className="auth-session">
         <img
-          className="auth-brand-logo auth-brand-logo-light"
-          src="/favicon.png"
-          alt=""
-          aria-hidden="true"
-        />
-        <img
-          className="auth-brand-logo auth-brand-logo-dark"
-          src="/favicon-dark.png"
+          className="auth-brand-logo"
+          src={authenticated ? "/ResFinance-logo.png" : "/ResWallet-logo.png"}
           alt=""
           aria-hidden="true"
         />
@@ -66,7 +60,17 @@ export function AuthCard({
           <p className="auth-message">
             {!authenticated && (
               <span className="auth-status-bulb" aria-hidden="true">
-                💡
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M10 2.5a5 5 0 0 0-2.8 9.15c.58.4.8.97.8 1.52V14h4v-.83c0-.55.23-1.12.8-1.52A5 5 0 0 0 10 2.5Z" />
+                  <path d="M8.5 17h3M8 14h4" />
+                </svg>
               </span>
             )}
             <span>{message}</span>

@@ -10,6 +10,8 @@ ResFinance is an AI-powered financial management platform built on ResilientDB, 
 
 ## Core Features & Capabilities
 
+- **Welcome experience:** A responsive overview of the three dashboards and
+  ResilientDB ecosystem, with ResWallet connection required before dashboard access.
 - **Personal Finance:** Append-only income, expenses, budgets, recurring items, savings, and evidence-linked read-only insights.
 - **Friends & Groups:** Shared bill splits, ResWallet-approved
   obligations, Non-redeemable internal-credit settlement, and Finance updates.

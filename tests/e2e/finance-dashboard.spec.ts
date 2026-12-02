@@ -283,16 +283,11 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
     "title",
     "Log out and return to the ResFinance welcome screen",
   );
-  await expect(topBar.locator(".auth-brand-logo-light")).toHaveAttribute(
+  await expect(topBar.locator(".auth-brand-logo")).toHaveAttribute(
     "src",
-    "/favicon.png",
+    "/ResFinance-logo.png",
   );
-  await expect(topBar.locator(".auth-brand-logo-dark")).toHaveAttribute(
-    "src",
-    "/favicon-dark.png",
-  );
-  await expect(topBar.locator(".auth-brand-logo-dark")).toBeVisible();
-  await expect(topBar.locator(".auth-brand-logo-light")).not.toBeVisible();
+  await expect(topBar.locator(".auth-brand-logo")).toBeVisible();
   const dashboardNavigation = topBar.getByRole("navigation", {
     name: "ResFinance dashboards",
   });
@@ -352,7 +347,11 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
   await expect(page.getByText(/milestone/i)).toHaveCount(0);
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
     "href",
-    "/favicon.png",
+    "/ResFinance-logo.png",
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    "/ResFinance-logo.png",
   );
   const sessionCardBox = await page.locator(".auth-card").boundingBox();
   const mediumLinkBox = await mediumLink.boundingBox();
@@ -428,8 +427,7 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
   );
   await page.getByRole("button", { name: "Switch to Light Mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(topBar.locator(".auth-brand-logo-light")).toBeVisible();
-  await expect(topBar.locator(".auth-brand-logo-dark")).not.toBeVisible();
+  await expect(topBar.locator(".auth-brand-logo")).toBeVisible();
   await expect(page.locator(".theme-toggle")).toHaveAttribute(
     "aria-pressed",
     "false",
@@ -447,7 +445,7 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
   ).toBeVisible();
   await page.getByRole("button", { name: "Switch to Dark Mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(topBar.locator(".auth-brand-logo-dark")).toBeVisible();
+  await expect(topBar.locator(".auth-brand-logo")).toBeVisible();
 
   await expect(
     page.getByRole("button", {
@@ -827,11 +825,27 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
   await homeButton.click();
   await expect(page).toHaveURL("http://127.0.0.1:4173/");
   await expect(
-    page.getByRole("heading", { name: "ResFinance", level: 1 }),
+    page.getByRole("heading", { name: "Finance, reimagined!", level: 1 }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "ResFinance home" }),
+  ).toBeVisible();
+  await expect(page.locator(".landing-brand-mark img")).toHaveAttribute(
+    "src",
+    "/ResFinance-logo.png",
+  );
+  await expect(page.locator(".landing-hero-logo")).toHaveAttribute(
+    "src",
+    "/ResFinance-logo.png",
+  );
+  await expect(page.locator(".landing-hero-logo")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Connect ResWallet" }),
   ).toBeVisible();
+  await expect(page.locator(".landing-auth .auth-brand-logo")).toHaveAttribute(
+    "src",
+    "/ResWallet-logo.png",
+  );
   await expect(
     page.getByRole("heading", { name: "Your money, in one view!" }),
   ).toHaveCount(0);
@@ -844,7 +858,7 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
   await page.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL("http://127.0.0.1:4173/");
   await expect(
-    page.getByRole("heading", { name: "ResFinance", level: 1 }),
+    page.getByRole("heading", { name: "Finance, reimagined!", level: 1 }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Connect ResWallet" }),
@@ -1156,6 +1170,159 @@ test("keeps the welcome route unauthenticated until ResWallet approval", async (
   });
 });
 
+test("presents the complete responsive landing page without bypassing wallet authentication", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/auth/refresh", async (route) => {
+    await route.fulfill({ status: 401 });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("link", { name: "ResFinance home" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Finance, reimagined!" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Secure · Encrypted · Decentralized"),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: /Conceptual ResFinance ecosystem/ }),
+  ).toBeVisible();
+  const ecosystemGeometry = await page
+    .locator(".ecosystem-svg")
+    .evaluate((svg) => {
+      const card = (selector: string) => {
+        const rect = svg.querySelector<SVGRectElement>(`${selector} rect`);
+        if (!rect) throw new Error(`Missing ecosystem card: ${selector}`);
+        return (
+          Number(rect.getAttribute("x")) +
+          Number(rect.getAttribute("width")) / 2
+        );
+      };
+      return {
+        center: card(".ecosystem-core"),
+        walletAndContract:
+          card(".ecosystem-node-wallet") + card(".ecosystem-node-contract"),
+        financeAndCrypto:
+          card(".ecosystem-node-finance") + card(".ecosystem-node-crypto"),
+        groups: card(".ecosystem-node-groups"),
+        canvasWidth: svg.viewBox.baseVal.width,
+        paths: Array.from(svg.querySelectorAll(".ecosystem-path"), (path) =>
+          path.getAttribute("d"),
+        ),
+        particlePaths: Array.from(
+          svg.querySelectorAll("animateMotion"),
+          (motion) => motion.getAttribute("path"),
+        ),
+      };
+    });
+  expect(ecosystemGeometry.center).toBe(ecosystemGeometry.canvasWidth / 2);
+  expect(ecosystemGeometry.groups).toBe(ecosystemGeometry.center);
+  expect(ecosystemGeometry.walletAndContract).toBe(
+    ecosystemGeometry.canvasWidth,
+  );
+  expect(ecosystemGeometry.financeAndCrypto).toBe(
+    ecosystemGeometry.canvasWidth,
+  );
+  expect(ecosystemGeometry.particlePaths).toEqual(ecosystemGeometry.paths);
+  await expect(page.locator(".wallet-verification")).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Read about ResFinance on Medium" }),
+  ).toBeVisible();
+  await expect(page.getByText("Documentation", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", {
+      name: "Open ResFinance repository on GitHub",
+    }),
+  ).toBeVisible();
+
+  for (const feature of [
+    "Personal Finance",
+    "Friends & Groups",
+    "Crypto Intelligence",
+  ]) {
+    await expect(page.getByRole("heading", { name: feature })).toBeVisible();
+  }
+  for (const [technology, href] of [
+    ["Apache ResilientDB", "https://resilientdb.apache.org/"],
+    [
+      "ResWallet",
+      "https://github.com/haseebshaik00/ResFinance/tree/main/reswallet",
+    ],
+    [
+      "ResContract",
+      "https://blog.expolab.org/2024/07/16/SmartContractsCLI.html",
+    ],
+    ["MSPCIFormer", "https://onlinelibrary.wiley.com/doi/10.1111/exsy.70343"],
+  ] as const) {
+    await expect(
+      page
+        .getByRole("list", { name: "ResFinance technology stack" })
+        .getByRole("link", { name: technology }),
+    ).toHaveAttribute("href", href);
+  }
+  await expect(page.getByRole("link", { name: "Haseeb" })).toHaveAttribute(
+    "href",
+    "https://github.com/haseebshaik00",
+  );
+  await expect(page.getByRole("link", { name: "Anish" })).toHaveAttribute(
+    "href",
+    "https://github.com/AnishK10",
+  );
+  await expect(page.getByRole("link", { name: "MIT License" })).toHaveAttribute(
+    "href",
+    "https://github.com/haseebshaik00/ResFinance/blob/main/LICENSE",
+  );
+  await expect(page.getByText(/Designed & Engineered by/)).toBeVisible();
+  await expect(
+    page.getByText("One connected financial ecosystem", { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Connect Wallet" }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("heading", { name: "Your money, in one view!" }),
+  ).toHaveCount(0);
+
+  const desktopDimensions = await page.evaluate(() => ({
+    height: document.documentElement.scrollHeight,
+    viewportHeight: window.innerHeight,
+    width: document.documentElement.scrollWidth,
+    viewportWidth: window.innerWidth,
+  }));
+  expect(desktopDimensions.height).toBeLessThanOrEqual(
+    desktopDimensions.viewportHeight + 1,
+  );
+  expect(desktopDimensions.width).toBeLessThanOrEqual(
+    desktopDimensions.viewportWidth,
+  );
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".ecosystem-particles")).toHaveCSS(
+    "display",
+    "none",
+  );
+  await expect(page.locator(".ecosystem-node").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileDimensions = await page.evaluate(() => ({
+    width: document.documentElement.scrollWidth,
+    viewportWidth: window.innerWidth,
+  }));
+  expect(mobileDimensions.width).toBeLessThanOrEqual(
+    mobileDimensions.viewportWidth,
+  );
+  await expect(page.locator(".landing-feature-card")).toHaveCount(3);
+  await expect(page.locator(".landing-hero-copy")).toBeVisible();
+  await expect(page.locator(".landing-hero-visual")).toBeVisible();
+});
+
 test("renews an authenticated session before its access token expires", async ({
   page,
 }) => {
@@ -1234,15 +1401,19 @@ test("separates the wallet controls before a wallet is created", async ({
   await expect(connect).toBeDisabled();
 
   const cardBox = await card.boundingBox();
+  const sessionBox = await card.locator(".auth-session").boundingBox();
   const connectBox = await connect.boundingBox();
   const helpBox = await help.boundingBox();
   expect(cardBox).not.toBeNull();
+  expect(sessionBox).not.toBeNull();
   expect(connectBox).not.toBeNull();
   expect(helpBox).not.toBeNull();
-  expect(cardBox!.height).toBeGreaterThanOrEqual(168);
-  expect(connectBox!.y - (helpBox!.y + helpBox!.height)).toBeGreaterThanOrEqual(
-    8,
+  expect(connectBox!.y).toBeGreaterThan(sessionBox!.y + sessionBox!.height);
+  expect(connectBox!.x).toBeGreaterThan(cardBox!.x);
+  expect(connectBox!.x + connectBox!.width).toBeLessThan(
+    cardBox!.x + cardBox!.width,
   );
+  expect(helpBox!.x).toBeGreaterThan(connectBox!.x + connectBox!.width / 2);
   await page.screenshot({
     path: "test-results/reswallet-disconnected.png",
     fullPage: false,
@@ -1349,7 +1520,11 @@ test("updates the ResWallet login guidance after the popup changes wallet state"
   await page.getByRole("button", { name: "Switch to Dark Mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator(".auth-status-bulb")).toBeVisible();
-  await expect(authCard.locator(".auth-brand-logo-dark")).toBeVisible();
+  await expect(authCard.locator(".auth-brand-logo")).toBeVisible();
+  await expect(authCard.locator(".auth-brand-logo")).toHaveAttribute(
+    "src",
+    "/ResWallet-logo.png",
+  );
   await expect(
     authCard.getByRole("link", {
       name: "Open ResFinance repository on GitHub",
@@ -1379,26 +1554,14 @@ test("updates the ResWallet login guidance after the popup changes wallet state"
   expect(sessionBox).not.toBeNull();
   expect(connectBox).not.toBeNull();
   expect(helpBox).not.toBeNull();
-  expect(sessionBox!.x - cardBox!.x).toBeGreaterThanOrEqual(20);
-  expect(connectBox!.x).toBeGreaterThan(sessionBox!.x + sessionBox!.width);
-  expect(
-    Math.abs(
-      connectBox!.y +
-        connectBox!.height / 2 -
-        (sessionBox!.y + sessionBox!.height / 2),
-    ),
-  ).toBeLessThanOrEqual(2);
-  expect(helpBox!.y - cardBox!.y).toBeGreaterThanOrEqual(12);
-  expect(helpBox!.y - cardBox!.y).toBeLessThanOrEqual(24);
-  expect(connectBox!.y - (helpBox!.y + helpBox!.height)).toBeGreaterThanOrEqual(
-    0,
+  expect(sessionBox!.x).toBeGreaterThan(cardBox!.x);
+  expect(connectBox!.y).toBeGreaterThan(sessionBox!.y + sessionBox!.height);
+  expect(connectBox!.x).toBeGreaterThan(cardBox!.x);
+  expect(connectBox!.x + connectBox!.width).toBeLessThan(
+    cardBox!.x + cardBox!.width,
   );
-  expect(
-    Math.abs(connectBox!.x + connectBox!.width - (helpBox!.x + helpBox!.width)),
-  ).toBeLessThanOrEqual(2);
-  expect(
-    cardBox!.x + cardBox!.width - (helpBox!.x + helpBox!.width),
-  ).toBeGreaterThanOrEqual(12);
+  expect(helpBox!.x).toBeGreaterThan(connectBox!.x + connectBox!.width / 2);
+  expect(helpBox!.y).toBeGreaterThan(cardBox!.y);
 
   const helpButton = page.getByRole("button", {
     name: "How to connect ResWallet",

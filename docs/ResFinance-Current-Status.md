@@ -1,6 +1,6 @@
 # ResFinance Current Status
 
-Last updated: 2026-11-17
+Last updated: 2026-12-02
 
 ResFinance uses the eight-milestone convention in
 [`milestones/milestones.md`](milestones/milestones.md). Milestones 1–7 are complete for the
@@ -252,6 +252,10 @@ Evidence:
   also includes notifications and logout. New sessions default to Dark Mode,
   explicit Light Mode preferences persist, and brand selection or logout
   returns to the ResWallet welcome screen.
+- Redesigned the unauthenticated welcome screen with a responsive overview of
+  the three dashboards, an animated ResilientDB ecosystem, technology links,
+  and distinct ResFinance and ResWallet branding. Wallet approval still gates
+  dashboard access; the ecosystem motion respects reduced-motion preferences.
 - Added bounded preflight, start, status, restart, logs, stop, and confirmed
   reset operations; explicit ingestion and reconciliation workers; an operator
   guide; and a continuous real two-wallet Chromium journey over ResWallet,

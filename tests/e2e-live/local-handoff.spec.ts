@@ -373,6 +373,11 @@ async function expectWalletLocked(context: BrowserContext) {
   await expect(page.locator("#locked")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator("#status-text")).toHaveText("ResWallet is Locked!");
   await expect(page.locator("#status-bulb")).toBeVisible();
+  await expect(page.locator(".wallet-brand img")).toHaveAttribute(
+    "src",
+    "/icons/reswallet-128.png",
+  );
+  await expect(page.locator(".wallet-brand img")).toBeVisible();
   const unlockButtonBox = await page
     .getByRole("button", { name: "Unlock your Wallet" })
     .boundingBox();

@@ -8,9 +8,7 @@ import {
 } from "react-router-dom";
 
 import { AuthCard } from "../components/AuthCard";
-import { GitHubLink } from "../components/GitHubLink";
-import { MediumLink } from "../components/MediumLink";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { LandingPage } from "../components/LandingPage";
 import { useAuthentication } from "../features/auth/useAuthentication";
 import { NotificationCenter } from "../features/insights/NotificationCenter";
 
@@ -45,25 +43,23 @@ export function App() {
     }
   }
 
+  if (!authenticated) {
+    return (
+      <main className="landing-shell">
+        <LandingPage
+          state={authentication.state}
+          message={authentication.message}
+          walletAddress={authentication.identity?.address ?? null}
+          actorAddress={authentication.actorAddress}
+          onConnect={() => void authentication.connect()}
+          onLogout={() => void logout()}
+        />
+      </main>
+    );
+  }
+
   return (
-    <main className={authenticated ? "app-shell" : "shell"}>
-      {!authenticated && (
-        <div className="welcome-actions">
-          <MediumLink />
-          <GitHubLink />
-          <ThemeToggle />
-        </div>
-      )}
-      {!authenticated && (
-        <>
-          <h1>ResFinance</h1>
-          <p className="lede">
-            Connect to the ResWallet extension to access your encrypted Personal
-            Finance, Friends & Groups (Bill Split), and Crypto Intelligence
-            dashboards.
-          </p>
-        </>
-      )}
+    <main className="app-shell">
       <AuthCard
         state={authentication.state}
         message={authentication.message}
@@ -72,67 +68,57 @@ export function App() {
         onConnect={() => void authentication.connect()}
         onLogout={() => void logout()}
         actions={
-          authenticated ? (
-            <NotificationCenter accessToken={authentication.accessToken!} />
-          ) : undefined
+          <NotificationCenter accessToken={authentication.accessToken!} />
         }
       >
-        {authenticated && (
-          <div className="authenticated-navigation">
-            <nav className="dashboard-nav" aria-label="ResFinance dashboards">
-              <NavLink to="/finance">Personal Finance</NavLink>
-              <NavLink to="/groups">Friends &amp; Groups</NavLink>
-              <NavLink to="/crypto">Crypto Intelligence</NavLink>
-            </nav>
-          </div>
-        )}
+        <div className="authenticated-navigation">
+          <nav className="dashboard-nav" aria-label="ResFinance dashboards">
+            <NavLink to="/finance">Personal Finance</NavLink>
+            <NavLink to="/groups">Friends &amp; Groups</NavLink>
+            <NavLink to="/crypto">Crypto Intelligence</NavLink>
+          </nav>
+        </div>
       </AuthCard>
-      {authenticated ? (
-        <>
-          <Routes>
-            <Route
-              path="/finance"
-              element={
-                <Suspense
-                  fallback={<RouteLoading text="Opening Personal Finance…" />}
-                >
-                  <FinanceDashboard accessToken={authentication.accessToken!} />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/groups"
-              element={
-                <Suspense
-                  fallback={<RouteLoading text="Opening Friends & Groups…" />}
-                >
-                  <GroupsDashboard
-                    accessToken={authentication.accessToken!}
-                    actorAddress={authentication.actorAddress!}
-                  />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/crypto"
-              element={
-                <Suspense
-                  fallback={
-                    <RouteLoading text="Opening Crypto Intelligence…" />
-                  }
-                >
-                  <CryptoDashboard accessToken={authentication.accessToken!} />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/insights"
-              element={<Navigate to="/finance#smart-insights" replace />}
-            />
-            <Route path="*" element={<Navigate to="/finance" replace />} />
-          </Routes>
-        </>
-      ) : null}
+      <Routes>
+        <Route
+          path="/finance"
+          element={
+            <Suspense
+              fallback={<RouteLoading text="Opening Personal Finance…" />}
+            >
+              <FinanceDashboard accessToken={authentication.accessToken!} />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/groups"
+          element={
+            <Suspense
+              fallback={<RouteLoading text="Opening Friends & Groups…" />}
+            >
+              <GroupsDashboard
+                accessToken={authentication.accessToken!}
+                actorAddress={authentication.actorAddress!}
+              />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/crypto"
+          element={
+            <Suspense
+              fallback={<RouteLoading text="Opening Crypto Intelligence…" />}
+            >
+              <CryptoDashboard accessToken={authentication.accessToken!} />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/insights"
+          element={<Navigate to="/finance#smart-insights" replace />}
+        />
+        <Route path="*" element={<Navigate to="/finance" replace />} />
+      </Routes>
     </main>
   );
 }
