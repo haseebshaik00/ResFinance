@@ -1,8 +1,8 @@
 ---
 layout: article
-title: "ResFinance: Intelligent Finance, Powered by AI and Blockchain"
+title: "ResFinance: AI-Powered Intelligent Finance Built on ResilientDB"
 author: "Shaik Haseeb Ur Rahman, Anish Kataria"
-tags: ResFinance, ResilientDB, ResWallet, ResContract, Personal Finance, Machine Learning, MSPCIFormer
+tags: ResFinance ResilientDB ResWallet ResContract SmartContracts MSPCIFormer PersonalFinance BillSplitting CryptoAnalytics
 aside:
   toc: true
 article_header:
@@ -14,13 +14,15 @@ article_header:
     src: /assets/images/ResFinance/resfinance-overview.png
 ---
 
-Keeping track of our money sounds simple until everyday life gets involved.
-There is rent to plan for, a grocery bill to split, a subscription we forgot about, and the question of how much we can actually save at the end of the month.
-We found ourselves moving between spreadsheets, expense trackers, messages, and market charts just to understand one financial picture.
-Knowing our balance was only part of the problem; we also wanted to understand what we owed, what others owed us, and which decisions that balance could realistically support.
-We created **ResFinance** to bring those pieces together: personal finance, shared expenses, and research-driven crypto insights, supported by verifiable records and explicit user approval.
+AI-powered finance platform built on ResilientDB, integrating ResWallet and ResContract for personal finance management, secure bill splitting, and ML-driven cryptocurrency investment insights.
 
-## Motivation
+## The Story Behind ResFinance
+
+Keeping track of our money sounds simple until everyday life gets involved. There is rent to plan for, a grocery bill to split, a subscription we forgot about, and the question of how much we can actually save at the end of the month. We found ourselves moving between spreadsheets, expense trackers, messages, and market charts just to understand one financial picture.
+
+Knowing our balance was only part of the problem; we also wanted to understand what we owed, what others owed us, and which decisions that balance could realistically support. We created **ResFinance** to bring those pieces together: personal finance, shared expenses, and research-driven crypto insights, supported by verifiable records and explicit user approval.
+
+## The Challenges We Set Out to Solve
 
 Our motivation came from five gaps we wanted to address in a connected financial workflow:
 
@@ -30,18 +32,18 @@ Our motivation came from five gaps we wanted to address in a connected financial
 4. **Uncertainty around shared settlements.** A split is more than dividing a total: participants must agree on their shares, partial settlements must reconcile, and both sides need consistent outstanding balances.
 5. **Financial insights disconnected from affordability and risk.** A price forecast is less useful when it ignores a user's savings, liquidity needs, or the model's own error. We wanted analysis that exposes these assumptions instead of hiding them.
 
-## Approach
+## From Financial Challenges to an Integrated Solution
 
-With these problems in mind, we designed ResFinance around one connected journey. Users record their financial activity, create shared expenses, approve and settle obligations, and use the resulting available savings to explore crypto scenarios. We assigned a specific responsibility to each technology: ResilientDB preserves application and research records; ResWallet controls identity and approval; ResContract enforces obligation and settlement rules; and our MSPCIFormer adaptation produces seven-day research forecasts. A shared interface connects the experience, while a FastAPI backend validates requests and keeps those responsibilities consistent across the system.
+With these problems in mind, we designed **ResFinance** as an integrated financial platform built on four complementary technologies: **Apache ResilientDB, ResWallet, ResContract, and MSPCIFormer**. Together, these technologies enable users to manage their personal finances, create shared expenses, approve and settle obligations, and leverage their available savings to explore cryptocurrency investment scenarios.
 
-![ResFinance connects Personal Finance, Friends & Groups, and Crypto Intelligence through ResilientDB, ResWallet, ResContract, and MSPCIFormer.](/assets/images/ResFinance/resfinance-overview.png)
+Each technology serves a distinct purpose within the platform: **ResilientDB** provides a persistent and verifiable storage layer for financial and research records; **ResWallet** enables secure blockchain-based identity and cryptographic authorization; **ResContract** enforces shared expense obligations and settlement rules through smart contracts; and our **MSPCIFormer** adaptation generates 7-day cryptocurrency forecasts to support risk-aware investment insights. A unified user interface brings these capabilities together, while a **FastAPI** backend orchestrates interactions, validates requests, and maintains consistency across the system.
 
-*Figure 1. The ResFinance experience: three dashboards built around one financial journey. This is a conceptual overview, rather than a network topology.*
+![*Figure 1: The ResFinance technology ecosystem, illustrating how Apache ResilientDB, ResWallet, ResContract, and MSPCIFormer collectively power a unified, blockchain-enabled, and AI-driven financial platform.*](./assets/images/ResFinance/ResFinance-Ecosystem.png)
 
 ## ResFinance
 
 <p>
-  <img src="/assets/images/ResFinance/resfinance-logo.png" alt="ResFinance logo" width="110">
+  <img src="./assets/images/ResFinance/ResFinance-Landing-Page.png" alt="ResFinance logo">
 </p>
 
 **ResFinance is an AI-powered finance platform built on ResilientDB, integrating ResWallet, a custom-built blockchain identity wallet, and ResContract-powered smart contracts to enable personal finance management, secure bill splitting, and ML-driven cryptocurrency investment insights.**
@@ -54,7 +56,7 @@ The implementation is complete for our declared local-development and non-commer
 
 ### Architecture and the end-to-end flow
 
-![ResFinance architecture: React calls FastAPI over REST; ResWallet signs user-approved intents; private ResilientDB and ResContract services support application state; research workers persist artifacts and provide checkpoint inference.](/assets/images/ResFinance/resfinance-architecture.png)
+![ResFinance architecture: React calls FastAPI over REST; ResWallet signs user-approved intents; private ResilientDB and ResContract services support application state; research workers persist artifacts and provide checkpoint inference.](./assets/images/ResFinance/resfinance-architecture.png)
 
 *Figure 2. Application, signing, contract, and research boundaries in the local ResFinance stack. Browser requests reach application services through `/api/v1`; infrastructure remains private.*
 
@@ -67,10 +69,10 @@ For example, a shared dinner starts as an expense in Friends & Groups. The payer
 ### ResilientDB: a common persistent foundation
 
 <p>
-  <a href="https://resilientdb.apache.org/"><img src="/assets/images/ResFinance/resilientdb-logo.png" alt="Apache ResilientDB logo" width="410"></a>
+  <a href="https://resilientdb.apache.org/"><img src="./assets/images/ResFinance/resilientdb-logo.png" alt="Apache ResilientDB logo" width="410"></a>
 </p>
 <p>
-  <a href="https://expolab.org/"><img src="/assets/images/ResFinance/expolab-logo.png" alt="Exploratory Systems Lab logo" width="340" style="background: #0b1324; padding: 16px; border-radius: 12px;"></a>
+  <a href="https://expolab.org/"><img src="./assets/images/ResFinance/expolab-logo.png" alt="Exploratory Systems Lab logo" width="340" style="background: #0b1324; padding: 16px; border-radius: 12px;"></a>
 </p>
 
 [Apache ResilientDB](https://resilientdb.apache.org/) is a distributed-ledger platform developed from research in fault-tolerant consensus and distributed transaction processing, with roots in the [Exploratory Systems Lab at UC Davis](https://expolab.org/). It provides the replicated execution and storage foundation on which applications can build auditable records. The [Apache source repository](https://github.com/apache/incubator-resilientdb) and [Beacon documentation](https://beacon.expolab.org/docs/resilientdb) describe the wider ecosystem.
@@ -88,7 +90,7 @@ For research, we use content-addressed storage. Large artifacts are compressed, 
 ### ResWallet: identity, key isolation, and explicit approval
 
 <p>
-  <a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet"><img src="/assets/images/ResFinance/reswallet-logo.png" alt="ResWallet logo" width="110"></a>
+  <a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet"><img src="./assets/images/ResFinance/reswallet-logo.png" alt="ResWallet logo" width="110"></a>
 </p>
 
 **ResWallet is the custom browser identity and signing extension we built for ResFinance.** It gives each user an Ed25519 identity and an extension-owned surface for approving an action before a signature is produced. Its role is to protect signing material and express consent, rather than to hold cryptocurrency balances.
@@ -97,7 +99,7 @@ Our starting point was the browser-wallet role demonstrated by [ResVault](https:
 
 #### 1. Creation: protect the seed before storing it
 
-![ResWallet creation diagram: generate a 32-byte seed, derive an Ed25519 public identity, derive an encryption key with Argon2id, and store an AES-256-GCM encrypted seed plus public metadata in Chrome extension storage.](/assets/images/ResFinance/01_ResWallet_Creation.png)
+![ResWallet creation diagram: generate a 32-byte seed, derive an Ed25519 public identity, derive an encryption key with Argon2id, and store an AES-256-GCM encrypted seed plus public metadata in Chrome extension storage.](./assets/images/ResFinance/01_ResWallet_Creation.png)
 
 *Figure 3. Wallet creation happens inside the extension. No FastAPI or ResilientDB connection is needed to create the signing identity.*
 
@@ -107,7 +109,7 @@ Chrome extension storage contains one versioned encrypted-seed record, KDF param
 
 #### 2. Connection: establish a public identity and challenge
 
-![ResWallet connection diagram: the React client reads public wallet status, FastAPI issues a five-minute challenge and persists its hash in ResilientDB, and the extension decrypts its seed internally when unlocked.](/assets/images/ResFinance/02_ResWallet_Connection.png)
+![ResWallet connection diagram: the React client reads public wallet status, FastAPI issues a five-minute challenge and persists its hash in ResilientDB, and the extension decrypts its seed internally when unlocked.](./assets/images/ResFinance/02_ResWallet_Connection.png)
 
 *Figure 4. Public identity connects the client to an authentication challenge; unlocking remains local to ResWallet.*
 
@@ -115,7 +117,7 @@ On opening ResFinance, the webpage requests public wallet status through the all
 
 #### 3. Authentication: sign an intent, then verify it on the backend
 
-![ResWallet authentication diagram: approve a canonical auth.login intent inside the extension, sign with Ed25519, verify the signature and challenge in FastAPI, and issue memory-only access tokens plus a rotating refresh cookie.](/assets/images/ResFinance/03_ResWallet_Authentication.png)
+![ResWallet authentication diagram: approve a canonical auth.login intent inside the extension, sign with Ed25519, verify the signature and challenge in FastAPI, and issue memory-only access tokens plus a rotating refresh cookie.](./assets/images/ResFinance/03_ResWallet_Authentication.png)
 
 *Figure 5. Explicit approval produces a signature; backend verification produces a wallet-scoped session.*
 
@@ -131,7 +133,7 @@ The same approval boundary protects `split.approve`, `credits.fund`, and `settle
 
 We implemented [`ResFinanceSettlement.sol`](https://github.com/haseebshaik00/ResFinance/blob/main/blockchain/contracts/ResFinanceSettlement.sol) as the authoritative obligation and internal-credit state machine. This is a real local deployment: a pinned Solidity 0.8.28 compiler produces Homestead-compatible bytecode, a deployment job invokes Apache's CLI, and FastAPI reads the resulting contract address and gateway caller from a public deployment registry mounted read-only. Four private contract replicas and a client proxy execute the contract on a network separate from the application's KV cluster.
 
-![ResContract flow: create a split and pending obligations, collect debtor decisions, fund internal credits, execute partial or full settlement through a verified FastAPI gateway, then append receipt-backed group and Finance events; reconcile interrupted confirmations.](/assets/images/ResFinance/rescontract-flow.png)
+![ResContract flow: create a split and pending obligations, collect debtor decisions, fund internal credits, execute partial or full settlement through a verified FastAPI gateway, then append receipt-backed group and Finance events; reconcile interrupted confirmations.](./assets/images/ResFinance/rescontract-flow.png)
 
 *Figure 6. ResWallet supplies consent, FastAPI verifies the intent, ResContract determines settlement state, and ResilientDB preserves the application evidence.*
 
@@ -151,7 +153,7 @@ Finally, settlement spans two systems, so we use a request/confirmation saga. Re
 
 Our forecasting foundation is [*MSPCIFormer: A Multi-Scale Patching Channel-Independent Transformer for Cryptocurrency Price Forecasting*](https://doi.org/10.1111/exsy.70343), by Huali Zhao, Martin Crane, and Marija Bezbradica, published in *Expert Systems* in 2026. Its architecture combines temporal patches at different scales, a Transformer encoder, and learned aggregation of scale-specific outputs. Processing channels independently reduces forced mixing of asset series whose relationships may change over time. The paper studies BTC, ETH, and ADA targets using eight crypto price series and evaluates multiple forecast horizons with holdout and walk-forward testing.
 
-![Original Figure 2 from Zhao, Crane, and Bezbradica: input data enters channel-independent multi-scale patching, Transformer encoding, and an aggregation layer with learnable weights.](/assets/images/ResFinance/mspciformer-paper-figure2.jpg)
+![Original Figure 2 from Zhao, Crane, and Bezbradica: input data enters channel-independent multi-scale patching, Transformer encoding, and an aggregation layer with learnable weights.](./assets/images/ResFinance/mspciformer-paper-figure2.jpg)
 
 *Figure 7. Original MSPCIFormer architecture, reproduced from Figure 2 of [Zhao, Crane, and Bezbradica (2026)](https://doi.org/10.1111/exsy.70343). Source: [Wiley's original figure](https://onlinelibrary.wiley.com/cms/asset/3ab3c31d-2efc-4ace-89f3-74e810a8743e/exsy70343-fig-0002-m.jpg). Credit belongs to the original authors and publisher; this is not a ResFinance diagram.*
 
@@ -161,7 +163,7 @@ Our implementation is a clean-room three-asset adaptation, not an exact reproduc
 
 We asked whether a model should combine temporal scales differently when volatility changes. Our proposed extension, **VASA**, adds a small network that converts recent per-asset volatility into scale-logit adjustments. After a softmax, the aggregation weights can vary by input sample and asset. The original adaptation uses global learned scale weights; VASA conditions those weights on recent market behavior. Candidate volatility windows were seven, fourteen, and thirty days, selected using validation data.
 
-![ResFinance research flow: completed daily BTC/ETH/SOL prices feed the original and VASA adaptations, validation selects a checkpoint, ResilientDB stores the verified bundle, daily ingestion enables inference-only refresh, and forecasts combine with covariance and risk targets for portfolio scenarios.](/assets/images/ResFinance/research-pipeline.png)
+![ResFinance research flow: completed daily BTC/ETH/SOL prices feed the original and VASA adaptations, validation selects a checkpoint, ResilientDB stores the verified bundle, daily ingestion enables inference-only refresh, and forecasts combine with covariance and risk targets for portfolio scenarios.](./assets/images/ResFinance/research-pipeline.png)
 
 *Figure 8. Training and comparison happen in a research run. Daily operation ingests market data and reuses the selected checkpoint for inference.*
 
@@ -212,7 +214,7 @@ The best way to understand the product is to follow the three dashboards in orde
 
 ### Personal Finance: understand the savings behind the number
 
-![Personal Finance dashboard for November 2026, showing demonstration income, expenses, available savings, transaction history, and budget commitments.](/assets/images/ResFinance/demo-finance-november.png)
+![Personal Finance dashboard for November 2026, showing demonstration income, expenses, available savings, transaction history, and budget commitments.](./assets/images/ResFinance/demo-finance-november.png)
 
 *Figure 9. Personal Finance with November demonstration records. The summary links recorded activity to an explicit savings calculation.*
 
@@ -230,7 +232,7 @@ Projected savings = actual savings
 Available savings = max(0, projected savings)
 ```
 
-![November financial trends and Smart Savings Insights, including category spending, running balance, six-month cash-flow history, and evidence-linked answers.](/assets/images/ResFinance/demo-finance-insights-november.png)
+![November financial trends and Smart Savings Insights, including category spending, running balance, six-month cash-flow history, and evidence-linked answers.](./assets/images/ResFinance/demo-finance-insights-november.png)
 
 *Figure 10. Trends and Smart Savings Insights use the selected month's demonstration records. Evidence cards identify the records behind an explanation.*
 
@@ -238,7 +240,7 @@ Continue down the page to compare spending by category, the running daily balanc
 
 ### Friends & Groups: turn a split into an agreed obligation
 
-![Friends & Groups dashboard with a November demonstration group, participant balances, internal credits, and obligations.](/assets/images/ResFinance/demo-groups-november.png)
+![Friends & Groups dashboard with a November demonstration group, participant balances, internal credits, and obligations.](./assets/images/ResFinance/demo-groups-november.png)
 
 *Figure 11. The November group example shows outstanding obligations and internal-credit balances. Wallet addresses and participants are demonstration identities.*
 
@@ -246,7 +248,7 @@ Create a group with **New Group**, give yourself a display name, and add friends
 
 Open **Update the Group** to add an expense. The connected wallet is the payer. Select the participants and choose an equal split or exact amounts; included shares must reconcile to the total in cents. The payer's own share creates no debt. Review the proposed split in ResWallet and approve it. Other participants see pending shares under **Obligations**, where each debtor can approve or reject their own obligation.
 
-![A November demonstration obligation showing original amount, settled amount, outstanding balance, and the partial-or-full settlement control.](/assets/images/ResFinance/demo-group-obligations-november.png)
+![A November demonstration obligation showing original amount, settled amount, outstanding balance, and the partial-or-full settlement control.](./assets/images/ResFinance/demo-group-obligations-november.png)
 
 *Figure 12. Partial settlement preserves the original obligation and displays the exact outstanding amount.*
 
@@ -254,13 +256,13 @@ After approving a share, fund internal credits through the wallet-approved contr
 
 ### Crypto Intelligence: explore a savings-based scenario
 
-![Crypto Intelligence showing a November historical research replay with completed BTC/ETH/SOL market prices, seven-day forecast, and model-error visualization.](/assets/images/ResFinance/demo-crypto-november.png)
+![Crypto Intelligence showing a November historical research replay with completed BTC/ETH/SOL market prices, seven-day forecast, and model-error visualization.](./assets/images/ResFinance/demo-crypto-november.png)
 
 *Figure 13. November research replay: the market cutoff is November 13, 2026 and the forecast dates are November 14–20. “Current” refers to the replay date, not today's market.*
 
 Choose **November 2026** as the savings month. The market cards show each asset's observed cutoff price, predicted Day-7 price, and cumulative predicted return. Switch the chart between BTC, ETH, and SOL, inspect the forecast dates, and read the freshness warning when present. The Historical Error Range shows past held-out error around the forecast visualization.
 
-![Portfolio allocation showing the November Balanced-profile research example, fixed USD cash, exact BTC/ETH/SOL amounts, risk questionnaire, model adjustments, and provenance.](/assets/images/ResFinance/demo-crypto-allocation-november.png)
+![Portfolio allocation showing the November Balanced-profile research example, fixed USD cash, exact BTC/ETH/SOL amounts, risk questionnaire, model adjustments, and provenance.](./assets/images/ResFinance/demo-crypto-allocation-november.png)
 
 *Figure 14. The retained $1,000 Balanced-profile example allocates $267.20 to BTC, $386.44 to ETH, $146.36 to SOL, and $200.00 to USD cash. These are historical research scenario amounts, not executed holdings.*
 
