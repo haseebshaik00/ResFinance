@@ -36,7 +36,7 @@ With these problems in mind, we designed **ResFinance** as an integrated financi
 
 Each technology serves a distinct purpose within the platform: **ResilientDB** provides a persistent and verifiable storage layer for financial and research records; **ResWallet** enables secure blockchain-based identity and cryptographic authorization; **ResContract** enforces shared expense obligations and settlement rules through smart contracts; and our **MSPCIFormer** adaptation generates 7-day cryptocurrency forecasts to support risk-aware investment insights. A unified user interface brings these capabilities together, while a **FastAPI** backend orchestrates interactions, validates requests, and maintains consistency across the system.
 
-![*Figure 1: The ResFinance technology ecosystem, illustrating how Apache ResilientDB, ResWallet, ResContract, and MSPCIFormer collectively power a unified, blockchain-enabled, and AI-driven financial platform.*](./assets/images/ResFinance/ResFinance-Ecosystem.png)
+![*Figure 1: The ResFinance technology ecosystem, illustrating how Apache ResilientDB, ResWallet, ResContract, and MSPCIFormer collectively power a unified, blockchain-enabled, and AI-driven financial platform.*](./assets/images/ResFinance/1-ResFinance-Ecosystem.png)
 
 ## ResFinance: AI-Powered Intelligent Finance Built on ResilientDB
 
@@ -46,80 +46,75 @@ At the core of ResFinance are three interconnected dashboards: **Personal Financ
 
 From an architectural standpoint, ResFinance is built using **React, TypeScript, and Vite** for the frontend, supported by a **FastAPI** backend organized as a modular monolith with dedicated domain, application, and infrastructure layers. **Apache ResilientDB** serves as the underlying distributed ledger, preserving encrypted financial records through an append-only, event-driven persistence model. **ResWallet** establishes user identity and enables cryptographic authentication and explicit authorization, while **ResContract** governs shared expense obligations and settlement state transitions. The **MSPCIFormer** forecasting model complements this blockchain infrastructure by providing research-driven cryptocurrency forecasts that inform risk-aware portfolio optimization.
 
-![*Figure 2: The ResFinance landing page, showcasing ResWallet-based authentication and three integrated financial dashboards: Personal Finance, Friends & Groups, and Crypto Intelligence, powered by Apache ResilientDB.*](./assets/images/ResFinance/ResFinance-Landing-Page.png)
+![*Figure 2: The ResFinance landing page, showcasing ResWallet-based authentication and three integrated financial dashboards: Personal Finance, Friends & Groups, and Crypto Intelligence, powered by Apache ResilientDB.*](./assets/images/ResFinance/2-ResFinance-Landing-Page.png)
 
 ***Financial Precision and Operational Boundaries:** Financial accuracy and data consistency are fundamental considerations throughout the implementation of ResFinance. All USD amounts are represented internally as integer cents, while cryptocurrency prices, returns, and portfolio allocation weights are exchanged across API boundaries as validated decimal strings. Numerical model fitting and portfolio optimization are performed in memory, with final monetary allocations reconciled to exact cents, ensuring financial precision while supporting the numerical computations required for machine learning and investment analysis. Shared expense settlements operate using internal credits with no monetary value, while cryptocurrency portfolio allocations are presented as hypothetical investment scenarios for informational purposes. The platform does not facilitate fiat or cryptocurrency transfers, hold exchange assets, or execute trades. Within these operational boundaries, ResFinance demonstrates how **distributed ledger technology, cryptographic identity, smart contracts, and machine learning** can work together to deliver a connected, verifiable, and intelligent financial management experience.*
 
 ### System Architecture and End-to-End Workflow
 
-![ResFinance system architecture illustrating the frontend, wallet signing boundary, backend application layers, blockchain infrastructure, research pipelines, and end-to-end financial workflow.](./assets/images/ResFinance/resfinance-architecture.png)
+The architecture of ResFinance is designed around a clear separation of responsibilities between the client, application services, blockchain infrastructure, and machine learning pipelines. Each component operates within an explicitly defined boundary, ensuring that sensitive cryptographic operations remain client-side, business logic is centrally orchestrated, and financial state remains consistent across the platform.
 
-The browser uses a typed REST client based on the checked OpenAPI contract. FastAPI authenticates the wallet session, validates input, checks authorization and expected resource versions, and invokes the appropriate application service. Those services load event streams and rebuild domain projections, such as the user's Finance account or a group's obligations. Sensitive event payloads are encrypted before persistence.
+![*Figure 3: The ResFinance system architecture, illustrating component interactions, cryptographic authorization, backend orchestration, blockchain persistence, smart contract execution, and machine learning workflows.*](./assets/images/ResFinance/resfinance-architecture.png)
 
-For contract-affecting actions, the client first obtains an explicitly approved signed intent from ResWallet. FastAPI verifies that intent before calling the private ResContract gateway. Contract confirmation and receipt verification precede the corresponding Finance changes. Research follows a separate path: completed market observations and trained artifacts live in ResilientDB, while the forecast API restores a verified checkpoint and runs inference when newer eligible observations are available.
+- **Client Communication and Cryptographic Authorization:** The frontend communicates with FastAPI through an OpenAPI-generated typed REST client, with requests routed through `/api/v1`. ResWallet maintains an isolated cryptographic signing environment, storing the private seed in encrypted form and retaining unlocked signing keys in the extension's background memory. Authentication challenges and sensitive financial operations are explicitly approved and signed within ResWallet, ensuring that private signing keys never leave the wallet.
 
-For example, a shared dinner starts as an expense in Friends & Groups. The payer signs the proposed split, each debtor approves or rejects their obligation, and approved shares appear in both participants' Finance views. A debtor can then sign a partial or full internal-credit settlement. The confirmed receipt reduces the remaining payable and receivable. When a user opens Crypto Intelligence, the selected month's recalculated available savings becomes the default scenario capital. That last step is analysis only; it does not change the Finance ledger.
+- **Backend Orchestration and State Management:** The FastAPI modular monolith separates responsibilities across four layers: the presentation layer handles REST endpoints, authentication, and request validation; the application layer orchestrates workflows, verifies signed intents, and enforces authorization; the domain layer defines business rules, events, reducers, and state transitions; and the infrastructure layer manages repositories, blockchain gateways, and ML services. Financial actions are persisted as append-only domain events, from which reducers reconstruct consistent and traceable financial projections.
 
-### ResilientDB: a common persistent foundation
+- **Blockchain Persistence and Smart Contract Execution:** Apache ResilientDB operates with four key-value replicas, a client proxy, and LevelDB persistence, storing financial events, authentication hashes, market observations, and research artifacts through dedicated repositories with sensitive payload encryption. A separate ResContract deployment, comprising four contract replicas and a client proxy, executes the `ResFinanceSettlement.sol` smart contract through a private native CLI gateway. Confirmed contract receipts establish authoritative settlement state, while background reconciliation workers recover missing confirmation events to maintain consistency between contract state and financial projections.
 
-<p>
-  <a href="https://resilientdb.apache.org/"><img src="./assets/images/ResFinance/resilientdb-logo.png" alt="Apache ResilientDB logo" width="410"></a>
-</p>
-<p>
-  <a href="https://expolab.org/"><img src="./assets/images/ResFinance/expolab-logo.png" alt="Exploratory Systems Lab logo" width="340" style="background: #0b1324; padding: 16px; border-radius: 12px;"></a>
+- **Research and Inference Pipeline:** Offline experimentation and model training are separated from online inference. Daily market observations from Coin Metrics, research manifests, model checkpoints, and supporting artifacts are persisted in ResilientDB. During inference, the backend retrieves and verifies the selected MSPCIFormer checkpoint, generates cryptocurrency forecasts, and combines them with covariance estimates, the user's risk profile, and available savings through a downstream portfolio optimization service, eliminating the need for per-request model training.
+
+- **End-to-End Financial Workflow:** Consider a user paying for a shared dinner through Friends & Groups. The payer authorizes the split through ResWallet, and each debtor approves or rejects their assigned obligation. Following ResContract confirmation, corresponding domain events are persisted in ResilientDB and reflected as receivables and payables in Personal Finance. Partial or complete settlements trigger subsequent financial updates, with reconciliation workers recovering missing confirmation events when necessary. The resulting available savings, accounting for outstanding obligations and recurring commitments, becomes the default scenario capital for Crypto Intelligence, where it is combined with cryptocurrency forecasts and the user's risk profile to construct a hypothetical portfolio allocation.
+
+Together, these architectural components enable financial actions initiated within one dashboard to propagate across the platform through cryptographic authorization, smart contract execution, event persistence, state reconstruction, and machine learning inference, without requiring manual synchronization between independent financial tools.
+
+### Apache ResilientDB: The Backbone of ResFinance's Data Architecture
+
+<div style="display: flex; flex-direction: row; justify-content: center; align-items: center; column-gap: 70px; margin: 20px 0;">
+  <a href="https://expolab.org/">
+    <img src="./assets/images/ResFinance/expolab-logo.png" alt="ExpoLab" style="width: 280px; display: inline-block; vertical-align: middle; background: #0b1324; padding: 12px; border-radius: 12px;">
+  </a>
+  <a href="https://resilientdb.apache.org/">
+    <img src="./assets/images/ResFinance/resilientdb-logo.png" alt="Apache ResilientDB" style="width: 280px; display: inline-block; vertical-align: middle;">
+  </a>
+</div>
+
+<p align="center">
+  <strong>Figure 4: ExpoLab & Apache ResilientDB: The Technological Foundation of ResFinance</strong>
 </p>
 
 [Apache ResilientDB](https://resilientdb.apache.org/) is a distributed-ledger platform developed from research in fault-tolerant consensus and distributed transaction processing, with roots in the [Exploratory Systems Lab at UC Davis](https://expolab.org/). It provides the replicated execution and storage foundation on which applications can build auditable records. The [Apache source repository](https://github.com/apache/incubator-resilientdb) and [Beacon documentation](https://beacon.expolab.org/docs/resilientdb) describe the wider ecosystem.
 
 In ResFinance, ResilientDB is the **only persistent application and research database**. It stores authentication challenge and refresh-token hashes, revocation and nonce-use markers, Finance and Groups events, risk-profile events, market observations, research manifests, and encrypted model artifacts. We do not maintain a second persistent cache or a separate analytics database.
 
-Our local KV topology consists of four replicas and a private client proxy, with LevelDB-backed durable volumes. We pinned the upstream source to commit [`4de5cb43686276ace4307f44839a1de920ab524a`](https://github.com/apache/incubator-resilientdb/commit/4de5cb43686276ace4307f44839a1de920ab524a) and built a narrow native-CLI adapter around its tested operations. This is the path used by the application, rather than a browser-to-GraphQL connection.
+Our local KV topology consists of 4 replicas and a private client proxy, with LevelDB-backed durable volumes. We pinned the upstream source to commit [`4de5cb43686276ace4307f44839a1de920ab524a`](https://github.com/apache/incubator-resilientdb/commit/4de5cb43686276ace4307f44839a1de920ab524a) and built a narrow native-CLI adapter around its tested operations. This is the path used by the application, rather than a browser-to-GraphQL connection. The event design makes the database useful beyond storing a final balance. An event contains its schema and aggregate versions, UTC timestamp, pseudonymous identifiers, payload hash, source references, and an optional contract receipt. Sensitive payloads use AES-256-GCM; the event metadata is authenticated as additional data. A correction appends a compensating event rather than overwriting the original history. A reducer can replay the stream to recover the current financial view.
 
-The event design makes the database useful beyond storing a final balance. An event contains its schema and aggregate versions, UTC timestamp, pseudonymous identifiers, payload hash, source references, and an optional contract receipt. Sensitive payloads use AES-256-GCM; the event metadata is authenticated as additional data. A correction appends a compensating event rather than overwriting the original history. A reducer can replay the stream to recover the current financial view.
+Writes also carry idempotency keys. Repeating the same command returns its original result; reusing that key for different content produces a conflict. Expected-version checks reject stale commands. This protects the application from ordinary retries and conflicting edits, while retaining the evidence used to calculate the displayed projection. For research, we use content-addressed storage. Large artifacts are compressed, encrypted, divided into 256 KiB logical chunks and 48 KiB CLI-safe transport segments, and verified by segment, chunk, and full-content hashes on restoration. Public provider observations retain source, retrieval, availability, response-hash, and terms metadata. The complete trained bundle stays in ResilientDB; Git stores source, configuration, and bounded evidence.
 
-Writes also carry idempotency keys. Repeating the same command returns its original result; reusing that key for different content produces a conflict. Expected-version checks reject stale commands. This protects the application from ordinary retries and conflicting edits, while retaining the evidence used to calculate the displayed projection.
+### ResWallet: Secure Identity and Cryptographic Authorization
 
-For research, we use content-addressed storage. Large artifacts are compressed, encrypted, divided into 256 KiB logical chunks and 48 KiB CLI-safe transport segments, and verified by segment, chunk, and full-content hashes on restoration. Public provider observations retain source, retrieval, availability, response-hash, and terms metadata. The complete trained bundle stays in ResilientDB; Git stores source, configuration, and bounded evidence.
+<table style="border: none; width: 100%;">
+  <tr>
+    <td style="width: 220px; vertical-align: middle; border: none; padding-right: 25px;">
+      <a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet">
+        <img src="./assets/images/ResFinance/reswallet-logo.png" alt="ResWallet logo" width="200" height="200">
+      </a>
+    </td>
+    <td style="vertical-align: middle; border: none;">
+      <strong><a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet">ResWallet</a> is the custom-built browser identity and signing wallet for ResFinance</strong>, providing an `Ed25519` identity, isolated key management, and explicit approval of sensitive operations rather than cryptocurrency custody. Inspired by <a href="https://github.com/apache/incubator-resilientdb-resvault">ResVault</a>, we redesigned its storage, unlock, communication, and signing mechanisms after identifying private-key exposure through webpage messages, plaintext password persistence, an exportable encryption key stored alongside ciphertext, and broad origin access in the audited revision. Our <a href="https://github.com/haseebshaik00/ResFinance/blob/main/docs/adr/0001-reswallet-hardening-strategy.md">architecture decision</a> documents these findings and the resulting security design; they do not characterize subsequent ResVault releases or imply drop-in compatibility.
+    </td>
+  </tr>
+</table>
 
-### ResWallet: identity, key isolation, and explicit approval
 
-<p>
-  <a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet"><img src="./assets/images/ResFinance/reswallet-logo.png" alt="ResWallet logo" width="110"></a>
-</p>
+*Figure 5: ResWallet's end-to-end architecture for identity creation, encrypted key storage, challenge-based authentication, and cryptographic authorization.*
 
-**ResWallet is the custom browser identity and signing extension we built for ResFinance.** It gives each user an Ed25519 identity and an extension-owned surface for approving an action before a signature is produced. Its role is to protect signing material and express consent, rather than to hold cryptocurrency balances.
+**Wallet Creation:** ResWallet generates or imports a 32-byte seed, derives an Ed25519 keypair, and constructs the wallet address from the last 20 bytes of `SHA-256(public_key)`. Argon2id derives a 256-bit encryption key from the user's password and a random salt, enabling AES-256-GCM encryption of the seed before it is persisted alongside public metadata in Chrome extension storage. No plaintext passwords, seeds, or derived keys are persisted. Unlocked signing material remains exclusively in extension memory and is cleared when the wallet locks, including after five minutes without trusted activity in a visible ResFinance tab, logout, suspension, or restart.
 
-Our starting point was the browser-wallet role demonstrated by [ResVault](https://github.com/apache/incubator-resilientdb-resvault). However, our audit of the pinned upstream version found private-key material crossing into webpage messages, raw-password persistence, an exportable encryption key stored beside ciphertext, and overly broad origin access. We therefore documented a [custom-wallet architecture decision](https://github.com/haseebshaik00/ResFinance/blob/main/docs/adr/0001-reswallet-hardening-strategy.md) and replaced the storage, unlock, bridge, and signing paths. These findings apply to the audited revision; they are not a statement about every subsequent ResVault release. ResWallet preserves the identity-and-approval concept but does not claim drop-in compatibility with upstream ResVault.
+**Wallet Connection:** The React frontend retrieves public wallet status through an allowlisted content bridge. Selecting **Connect Wallet** sends the public key and address to FastAPI through `POST /api/v1/auth/challenges`. After validating the key-address relationship, the backend generates a five-minute authentication challenge and records its hash and public security context in ResilientDB. If unlocking is required, ResWallet derives the encryption key again and decrypts the seed locally without exposing it to the webpage or backend.
 
-#### 1. Creation: protect the seed before storing it
+**Authentication and Authorization:** ResWallet displays the `auth.login` intent in its own approval popup and signs its canonical JSON representation using Ed25519 only after explicit user approval. FastAPI verifies the signature, identity, challenge, signed context, expiry, and nonce before issuing a wallet-scoped session with a memory-only opaque access token and an HttpOnly, SameSite=Strict refresh cookie. ResilientDB persists refresh-token hashes and append-only session markers; refresh rotates the token, logout revokes the session and locks the wallet, and application reload requires renewed approval. The same signing boundary protects `split.approve`, `credits.fund`, and `settlement.authorize`, while ordinary finance entries use the authenticated session.
 
-![ResWallet creation diagram: generate a 32-byte seed, derive an Ed25519 public identity, derive an encryption key with Argon2id, and store an AES-256-GCM encrypted seed plus public metadata in Chrome extension storage.](./assets/images/ResFinance/01_ResWallet_Creation.png)
-
-*Figure 3. Wallet creation happens inside the extension. No FastAPI or ResilientDB connection is needed to create the signing identity.*
-
-ResWallet generates or imports a 32-byte seed, derives the Ed25519 public key, and constructs an address from the last 20 bytes of `SHA-256(public_key)`. To protect the seed, the password and a random 16-byte salt pass through Argon2id with 64 MiB of memory, three iterations, and parallelism one. The resulting 256-bit key encrypts the seed with AES-256-GCM using a fresh 12-byte nonce and authenticated wallet metadata.
-
-Chrome extension storage contains one versioned encrypted-seed record, KDF parameters, salt, nonce, and public identity. Plaintext passwords, seeds, and derived keys are not persisted. The unlocked seed exists only in extension memory and is cleared on locking. The vault locks after five minutes without trusted activity in a visible ResFinance tab, and on logout, extension suspension, or restart.
-
-#### 2. Connection: establish a public identity and challenge
-
-![ResWallet connection diagram: the React client reads public wallet status, FastAPI issues a five-minute challenge and persists its hash in ResilientDB, and the extension decrypts its seed internally when unlocked.](./assets/images/ResFinance/02_ResWallet_Connection.png)
-
-*Figure 4. Public identity connects the client to an authentication challenge; unlocking remains local to ResWallet.*
-
-On opening ResFinance, the webpage requests public wallet status through the allowlisted content bridge. Selecting **Connect Wallet** sends the public key and address to `POST /api/v1/auth/challenges`. FastAPI validates the key-address relationship, creates a five-minute challenge, and stores its hash and public security context in ResilientDB. If the wallet is locked, unlocking derives the decryption key again and recovers the seed inside the background security context. The webpage never receives that seed.
-
-#### 3. Authentication: sign an intent, then verify it on the backend
-
-![ResWallet authentication diagram: approve a canonical auth.login intent inside the extension, sign with Ed25519, verify the signature and challenge in FastAPI, and issue memory-only access tokens plus a rotating refresh cookie.](./assets/images/ResFinance/03_ResWallet_Authentication.png)
-
-*Figure 5. Explicit approval produces a signature; backend verification produces a wallet-scoped session.*
-
-The client requests an `auth.login` intent. ResWallet displays the action, origin, resource, network, expiry, and material parameters in its own approval popup. After approval, the background worker signs canonical JSON using Ed25519. The signed context includes a nonce, parameter hash, audience, network, origin, and timestamps, so the signature cannot simply be reused for a different action.
-
-FastAPI verifies the signature, public identity, challenge, origin, parameter hash, expiry, and unused nonce. It then issues an opaque access token held only in API and browser memory, plus a refresh token delivered through an HttpOnly, SameSite=Strict cookie. ResilientDB stores only the refresh-token hash and append-only session markers. Refresh rotates the token; logout revokes the session and locks the wallet. Reloading the application requires a fresh user-approved login.
-
-The same approval boundary protects `split.approve`, `credits.fund`, and `settlement.authorize`. Ordinary Finance entries use the authenticated session; an obligation or settlement change additionally requires its own approved intent.
 
 ### ResContract: enforce shared obligations and settlement
 
@@ -198,9 +193,7 @@ Every research run records dataset, code, configuration, dependency, environment
 
 For daily operation, GitHub Actions schedules the local macOS ARM64 self-hosted runner at **6:00 AM fixed PST**. The wrapper uses the previous PST calendar date as the provider cutoff and checks that it is a completed UTC market day. It fetches and validates BTC/ETH/SOL history through that date, persists an immutable observation archive in ResilientDB, and commits only a bounded dated ingestion receipt. The next forecast read can restore the verified checkpoint and run inference on newer eligible observations; it never retrains per dashboard request. An optional macOS catch-up dispatcher checks for same-day evidence and workflow runs before dispatching a missed run. If coverage is stale, the API retains the real forecast dates and explains why. This workflow depends on the runner, Docker services, provider access, and repository permissions being available.
 
-### How the ecosystem connects in practice
-
-The ExpoLab ecosystem becomes one application through FastAPI's application layer: React calls a generated `/api/v1` client, authentication resolves the wallet identity, and services invoke the repositories or verified contract gateway. A Finance read calls `EncryptedEventRepository.load_stream()`, scans the wallet's `idx:` prefix using the native KV client's `get_key_range_with_version`, fetches the referenced `evt:` records, decrypts and hash-checks their payloads, verifies contiguous versions, and runs the domain reducer. Writes check `cmd:` idempotency records and expected versions before appending encrypted events and indexes. ResWallet's extension bridge supplies only public identity and approved signatures; the Groups service verifies them before invoking `contract_tools`, then attaches confirmed receipts to group and Finance events. Meanwhile, the forecast repository reads the latest active research manifest, restores hash-verified blobs, selects completed observations, and calls MSPCIFormer inference. ResilientDB ties these paths together through persisted evidence, while each module retains its own authority: the wallet signs, the contract decides settlement state, and the model supplies research forecasts.
+***Bringing the Ecosystem Together:** ResFinance integrates these technologies through FastAPI's application layer, establishing a unified yet modular architecture in which each component retains a distinct responsibility. ResWallet provides cryptographic identity and transaction authorization, ResContract governs obligation and settlement state, MSPCIFormer delivers cryptocurrency price forecasts, and Apache ResilientDB serves as the common persistent foundation across application and research workflows. Together, these technologies enable ResFinance to combine secure financial management, verifiable social transactions, and AI-driven financial intelligence within a single integrated platform.*
 
 ## ResFinance Demo
 
