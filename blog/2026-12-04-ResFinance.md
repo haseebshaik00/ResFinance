@@ -72,16 +72,18 @@ Together, these architectural components enable financial actions initiated with
 
 <div style="display: flex; flex-direction: row; justify-content: center; align-items: center; column-gap: 70px; margin: 20px 0;">
   <a href="https://expolab.org/">
-    <img src="./assets/images/ResFinance/4.1-expolab-logo.png" alt="ExpoLab" style="width: 280px; display: inline-block; vertical-align: middle; background: #0b1324; padding: 12px; border-radius: 12px;">
+    <img src="./assets/images/ResFinance/4.1-ExpoLab-Logo.png" alt="ExpoLab" style="width: 280px; display: inline-block; vertical-align: middle; background: #0b1324; padding: 12px; border-radius: 12px;">
   </a>
   <a href="https://resilientdb.apache.org/">
-    <img src="./assets/images/ResFinance/4.2-resilientdb-logo.png" alt="Apache ResilientDB" style="width: 280px; display: inline-block; vertical-align: middle;">
+    <img src="./assets/images/ResFinance/4.2-ResilientDB-Logo.png" alt="Apache ResilientDB" style="width: 280px; display: inline-block; vertical-align: middle;">
   </a>
 </div>
 
 <p align="center">
   <strong>Figure 4: ExpoLab & Apache ResilientDB: The Technological Foundation of ResFinance</strong>
 </p>
+
+> Source: [ExpoLab, UC Davis](https://expolab.org/) and [Apache ResilientDB](https://resilientdb.apache.org/).
 
 [Apache ResilientDB](https://resilientdb.apache.org/) is a distributed-ledger platform developed from research in fault-tolerant consensus and distributed transaction processing, with roots in the [Exploratory Systems Lab at UC Davis](https://expolab.org/). It provides the replicated execution and storage foundation on which applications can build auditable records. The [Apache source repository](https://github.com/apache/incubator-resilientdb) and [Beacon documentation](https://beacon.expolab.org/docs/resilientdb) describe the wider ecosystem.
 
@@ -256,34 +258,34 @@ The strategic targets associated with the saved risk questionnaire are:
 <table style="display: table !important; width: 100% !important; min-width: 100%; table-layout: fixed; border-collapse: collapse;">
   <thead>
     <tr>
-      <th style="width: 28%; text-align: left;">Risk profile</th>
-      <th style="width: 18%; text-align: right;">BTC</th>
-      <th style="width: 18%; text-align: right;">ETH</th>
-      <th style="width: 18%; text-align: right;">SOL</th>
-      <th style="width: 18%; text-align: right;">USD cash</th>
+      <th style="width: 28%; text-align: center;">Risk profile</th>
+      <th style="width: 18%; text-align: center;">BTC</th>
+      <th style="width: 18%; text-align: center;">ETH</th>
+      <th style="width: 18%; text-align: center;">SOL</th>
+      <th style="width: 18%; text-align: center;">USD Cash</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Conservative</td>
-      <td style="text-align: right;">20%</td>
-      <td style="text-align: right;">15%</td>
-      <td style="text-align: right;">5%</td>
-      <td style="text-align: right;">60%</td>
+      <td style="text-align: center;">Conservative</td>
+      <td style="text-align: center;">20%</td>
+      <td style="text-align: center;">15%</td>
+      <td style="text-align: center;">5%</td>
+      <td style="text-align: center;">60%</td>
     </tr>
     <tr>
-      <td>Balanced</td>
-      <td style="text-align: right;">25%</td>
-      <td style="text-align: right;">40%</td>
-      <td style="text-align: right;">15%</td>
-      <td style="text-align: right;">20%</td>
+      <td style="text-align: center;">Balanced</td>
+      <td style="text-align: center;">25%</td>
+      <td style="text-align: center;">40%</td>
+      <td style="text-align: center;">15%</td>
+      <td style="text-align: center;">20%</td>
     </tr>
     <tr>
-      <td>Growth</td>
-      <td style="text-align: right;">30%</td>
-      <td style="text-align: right;">35%</td>
-      <td style="text-align: right;">25%</td>
-      <td style="text-align: right;">10%</td>
+      <td style="text-align: center;">Growth</td>
+      <td style="text-align: center;">30%</td>
+      <td style="text-align: center;">35%</td>
+      <td style="text-align: center;">25%</td>
+      <td style="text-align: center;">10%</td>
     </tr>
   </tbody>
 </table>
@@ -301,51 +303,106 @@ The automation depends on runner availability, Docker services, provider access,
 
 ***Bringing the Ecosystem Together:** ResFinance integrates these technologies through FastAPI's application layer, establishing a unified yet modular architecture in which each component retains a distinct responsibility. ResWallet provides cryptographic identity and transaction authorization, ResContract governs obligation and settlement state, MSPCIFormer delivers cryptocurrency price forecasts, and Apache ResilientDB serves as the common persistent foundation across application and research workflows. Together, these technologies enable ResFinance to combine secure financial management, verifiable social transactions, and AI-driven financial intelligence within a single integrated platform.*
 
-## ResFinance Demo
+## ResFinance in Action: An End-to-End Product Demonstration
 
-The best way to understand the product is to follow the three dashboards in order. The screenshots below use **November 2026** as the reporting month. They show the application rendered with clearly identified demonstration records and a replay of retained November research evidence; they do not expose a personal wallet's finances or claim current market prices. The screen captures illustrate use, while the repository's acceptance records document real-stack verification.
+The best way to understand the product is to follow the three dashboards in order. This demonstration uses **November 2026** as the sample reporting month to showcase ResFinance's core functionalities across its three interconnected dashboards: Personal Finance, Friends & Groups, and Crypto Intelligence. Using representative financial records and historical cryptocurrency forecasting data, the walkthrough illustrates how users can manage personal finances, track shared obligations, calculate available savings, and explore personalized, AI-driven cryptocurrency investment scenarios. All financial records shown are for demonstration purposes, and the cryptocurrency forecasts are based on retained historical research data rather than live market prices.
 
-### Personal Finance: understand the savings behind the number
+### Personal Finance: Understand The Savings Behind the Number
 
-![Personal Finance dashboard for November 2026, showing demonstration income, expenses, available savings, transaction history, and budget commitments.](./assets/images/ResFinance/demo-finance-november.png)
+![*Figure 10: Personal Finance Dashboard for November 2026, showcasing the current balance, monthly income, expenses, available savings, and management of transactions, monthly budgets, and recurring commitments.*](./assets/images/ResFinance/10-personal-finance.png)
 
-*Figure 9. Personal Finance with November demonstration records. The summary links recorded activity to an explicit savings calculation.*
+The top summary cards distinguish the all-time recorded current balance from the selected month's income, expenses, and available savings. In our demonstration, the user has a current balance of **$10,350**, with **$6,000 in monthly income**, **$580 in recorded expenses**, and **$4,920 in available savings** after accounting for recurring commitments and obligations. Expand **Add A Finance Record (Update Your Ledger)** to record income or expenses, establish category-specific monthly budgets, or define recurring income and expense items. A recorded transaction can reference its corresponding recurring entry, preventing the same financial commitment from being counted twice in the savings calculation. Every saved change appends an encrypted, auditable event to ResilientDB, preserving the underlying financial history.
 
-Start by choosing **November 2026** in the reporting-month picker. The top cards distinguish the all-recorded current balance from the selected month's income, expenses, and available savings. Expand **Add A Finance Record** to add an income or expense, set a category budget, or define a recurring item. A recorded transaction can reference its recurring entry, allowing the calculation to exclude that expected item once it has been matched.
+![*Figure 11: Financial activity and Trends for November 2026, illustrating monthly cash flow, transaction history, budget utilization, recurring commitments, category-wise spending, running daily balance, and six-month cash-flow patterns.*](./assets/images/ResFinance/11-personal-finance.png)
 
-The cash-flow panel explains the savings components. **Recent Transactions** shows the ledger, and **Budgets & Commitments** compares actual spending with monthly limits while listing recurring items and obligations. Archive-style correction controls append void or deactivation events instead of erasing history. Budget limits serve as planning guardrails; they are not automatically treated as spent money.
+The **Cash Flow** panel provides a visual breakdown of monthly income, expenses, and projected savings while explicitly identifying the components used in the savings calculation. **Recent Transactions** presents the recorded financial ledger, while **Budgets & Commitments** compares actual spending against category-specific monthly limits and lists recurring financial commitments and obligations. For instance, the demonstration shows **$235 spent against a $300 Food & Groceries budget**, leaving $65 available within that category, while Utilities has reached $225 of its $250 monthly limit. A recurring apartment rent commitment of $500 is also accounted for in the projected savings calculation.
 
-The calculation is explicit:
+>Archive-style correction controls append void or deactivation events instead of erasing historical records. Budget limits serve as planning guardrails and are not automatically treated as spent money.
+
+The savings calculation is explicit and incorporates both recorded financial activity and outstanding commitments:
 
 ```text
-Actual savings    = recorded income − recorded expenses
-Projected savings = actual savings
-                    + unmatched recurring income − unmatched recurring expenses
-                    + confirmed receivables − confirmed payables
-Available savings = max(0, projected savings)
+• Actual savings    = Recorded income − Recorded expenses
+• Projected savings = Actual savings + Unmatched recurring income − Unmatched recurring expenses + Confirmed receivables − Confirmed payables
+• Available savings = max(0, Projected savings)
 ```
 
-![November financial trends and Smart Savings Insights, including category spending, running balance, six-month cash-flow history, and evidence-linked answers.](./assets/images/ResFinance/demo-finance-insights-november.png)
+For November 2026, the demonstration yields:
 
-*Figure 10. Trends and Smart Savings Insights use the selected month's demonstration records. Evidence cards identify the records behind an explanation.*
+```text
+• Actual savings    = $6,000 − $580 = $5,420
+• Projected savings = $5,420 − $500 = $4,920
+• Available savings = max(0, $4,920) = $4,920
+```
 
-Continue down the page to compare spending by category, the running daily balance, and exactly six months of income, expense, and available-savings history. Then ask **Smart Savings Insights** a question such as “What is my available savings?” The backend assembles an authorized fact bundle from Finance, Groups, and the saved risk profile. The optional pinned local Qwen model selects fact IDs; the server validates them and renders the final statements from verified evidence. It falls back to deterministic templates when the model is unavailable or its selection is invalid. It cannot write records, approve obligations, invoke the wallet, or trade.
+The **Your Financial Trends** section provides three complementary visualizations:
 
-### Friends & Groups: turn a split into an agreed obligation
+- **Spending By Category:** Illustrates the distribution of recorded monthly expenses across financial categories.
+- **Balance Through The Month:** Tracks the running daily ledger balance throughout the selected reporting month.
+- **Cash Flow Over Time:** Compares income, expenses, and available savings across exactly six reporting months, enabling users to identify broader financial trends.
 
-![Friends & Groups dashboard with a November demonstration group, participant balances, internal credits, and obligations.](./assets/images/ResFinance/demo-groups-november.png)
+Together, these visualizations transform individual ledger entries into an interpretable picture of the user's financial activity, spending behavior, and savings capacity.
 
-*Figure 11. The November group example shows outstanding obligations and internal-credit balances. Wallet addresses and participants are demonstration identities.*
+![*Figure 12: Smart Savings Insights for November 2026, showcasing natural-language financial queries, evidence-grounded explanations, verified savings calculations, deterministic template fallback, and transparent data freshness and provenance.*](./assets/images/ResFinance/12-personal-finance.png)
 
-Create a group with **New Group**, give yourself a display name, and add friends by wallet address. The group owner controls membership. The network overview combines approved obligations across groups to show effective payables, receivables, and signed balances with individual counterparties. The active group then shows members, your credits, what you owe, and what you are owed.
+The **Smart Savings Insights** section introduces a read-only, AI-assisted interface through which users can ask natural-language questions about their recorded savings, budgets, recurring commitments, shared obligations, and cryptocurrency analysis. In our demonstration, the user asks, *"How can I improve my savings?"* The assistant retrieves authorized financial evidence and presents three verified findings based on 10 source records:
 
-Open **Update the Group** to add an expense. The connected wallet is the payer. Select the participants and choose an equal split or exact amounts; included shares must reconcile to the total in cents. The payer's own share creates no debt. Review the proposed split in ResWallet and approve it. Other participants see pending shares under **Obligations**, where each debtor can approve or reject their own obligation.
+- **Actual savings:** $5,420 after deducting recorded expenses from recorded income.
+- **Projected savings:** $4,920 after accounting for recurring items and due obligations.
+- **Available savings:** $4,920 available for subsequent portfolio scenario analysis.
 
-![A November demonstration obligation showing original amount, settled amount, outstanding balance, and the partial-or-full settlement control.](./assets/images/ResFinance/demo-group-obligations-november.png)
+Behind the scenes, the backend assembles an authorized fact bundle from Personal Finance, Friends & Groups, and the user's saved risk profile. The optional pinned `Qwen/Qwen2.5-1.5B-Instruct` model selects relevant fact IDs rather than independently generating financial figures. The server validates these selections and renders the final statements exclusively from verified evidence.
 
-*Figure 12. Partial settlement preserves the original obligation and displays the exact outstanding amount.*
+>When the model is unavailable or returns an invalid selection, the system falls back to deterministic templates, as illustrated by the **Verified template fallback** indicator in our demonstration.
 
-After approving a share, fund internal credits through the wallet-approved control and enter a partial or full amount under **Settle with credits**. The backend waits for contract confirmation before reflecting the result in Finance. Use **Expenses** to review the original split and **Notifications** to review group updates. The footer exposes the projection version, update time, and encrypted source-event references. Funding credits does not charge a bank account or purchase cryptocurrency.
+The **Data Freshness and Provenance** panel further exposes the projection version, savings calculation identifier, calculation methodology version, source event IDs, fact bundle identifier, and model revision. This provides transparency into how each explanation was derived and which underlying records support it. Importantly, Smart Savings Insights operates within a strictly read-only execution boundary. It cannot modify financial records, approve obligations, invoke ResWallet, execute ResContract operations, access ResilientDB directly, or perform trades. The calculated available savings of **$4,920** subsequently serves as the financial input to the **Crypto Intelligence** dashboard, connecting personal financial management with personalized cryptocurrency portfolio scenario analysis.
+
+### Friends & Groups: Turn A Bill Split Into An Agreed Obligation
+
+![*Figure 13: Friends & Groups dashboard showcasing the group network, individual net balances, effective payables and receivables, funded internal credits, and active group obligations.*](./assets/images/ResFinance/13-Bill-Split.png)
+
+The **Friends & Groups** dashboard extends personal financial management to collaborative expense sharing, enabling users to create groups, split expenses, track outstanding obligations, and settle approved debts through ResContract. Start by creating a group using **New Group**, assigning yourself a display name, and adding friends through their wallet addresses. The group owner controls membership, while each participant is associated with their cryptographically authenticated wallet identity. The **Your Groups Network** panel aggregates approved obligations across all groups. In our demonstration, the user participates in **2 groups with 4 connections**, holds **$125 in funded internal credits**, and has **$150 in effective payables** and **$150 in effective receivables**.
+
+The **Net Balances** panel provides a counterparty-level breakdown of these obligations:
+
+- **Anish:** −$150.00 (net payable)
+- **Dev:** +$125.00 (net receivable)
+- **Bismanpal:** +$25.00 (net receivable)
+
+Selecting an active group provides a more granular view of its financial activity. In our demonstration, the **Tahoe Trip** group consists of 5 members, with $125 in available internal credits, $250 in approved outstanding payables, and $250 in approved outstanding receivables. Unlike the group-specific totals, the network-level effective balances account for offsetting approved obligations with individual counterparties.
+
+![*Figure 14: Group management interface illustrating wallet-based member addition, internal credit funding, and shared expense creation through equal or exact-amount splits with ResWallet authorization.*](./assets/images/ResFinance/14-Bill-Split.png)
+
+Expand **Update the Group - Add Member, Expense & Fund Credits** to access three core group management operations:
+
+- **Add Member:** Add a participant using their wallet address and display name.
+- **Fund Internal Credits:** Allocate non-redeemable internal settlement credits through explicit approval in ResWallet.
+- **Add an Expense:** Record a shared expense with its description, total amount, expense date, due date, and participating members.
+
+The connected wallet is treated as the payer when creating an expense. Users can distribute the expense using either of two supported splitting mechanisms:
+
+- **Split Equally:** Divide the total expense equally among the selected participants.
+- **Exact Amounts:** Assign individual amounts to participants, provided their combined shares reconcile with the original expense total in cents.
+
+The payer's own share does not create a debt. Once the split is configured, select **Approve split in ResWallet** to review and cryptographically authorize the proposed expense. The resulting obligations are presented to the respective participants, who can independently approve or reject their own shares. This ensures that a proposed expense does not automatically become an agreed financial obligation without the debtor's authorization. ResWallet provides the cryptographic authorization layer, while ResContract enforces the obligation lifecycle and settlement rules. Internal credits are strictly non-redeemable, non-monetary ledger units denominated in USD for accounting purposes. Funding credits does not charge a bank account, transfer fiat currency, or purchase cryptocurrency.
+
+![*Figure 15: Group activity and contract history displaying pending, open, and settled obligations, partial and full settlement controls, expense and notification tabs, and encrypted source-event provenance.*](./assets/images/ResFinance/15-Bill-Split.png)
+
+The **Group Activity** section provides a consolidated view of the group's contract state and historical activity through three dedicated tabs:
+
+- **Obligations:** Review proposed, approved, outstanding, and settled obligations, with filters for items requiring attention.
+- **Expenses:** Review original shared expenses and their corresponding participant allocations.
+- **Notifications:** Track group updates, approval requests, and settlement-related activity.
+
+In our demonstration, the obligations ledger contains 10 obligations, 7 expenses, and 6 notifications. The displayed obligations illustrate three different lifecycle states:
+
+- **Settled:** Anish's original $25 obligation for Food has been fully settled, leaving $0 outstanding.
+- **Open:** The user owes Anish $250 for Hotel, with the approved obligation awaiting settlement.
+- **Pending:** Bismanpal's proposed $100 obligation for Party is awaiting approval.
+
+Once an obligation has been approved, the debtor can enter a partial or full settlement amount and select **Settle with credits**. The settlement is authorized through ResWallet and enforced by ResContract, which validates the available credit balance and outstanding obligation amount before updating the contract state. For example, the user currently holds $125 in internal credits against the $250 Hotel obligation. The user can either settle $125 partially or fund an additional $125 in credits to settle the obligation in full. Partial settlement preserves the original obligation amount, cumulative settled amount, and remaining outstanding balance, maintaining an auditable record of the obligation throughout its lifecycle. The backend waits for contract confirmation before updating the corresponding financial projections. Confirmed receivables and payables are subsequently incorporated into the projected savings calculation within the Personal Finance dashboard, while pending obligations are excluded until approved.
+
+Finally, the **Data Freshness and Provenance** panel exposes the group projection version, latest projection rebuild timestamp, and encrypted source-event identifiers. In our demonstration, projection version 21 is derived from 21 encrypted source events, providing traceability between the displayed group balances and their underlying recorded history. Together, ResWallet, ResContract, and ResilientDB transform conventional expense splitting into a cryptographically authorized, contract-enforced, and auditable shared financial management workflow.
 
 ### Crypto Intelligence: explore a savings-based scenario
 
