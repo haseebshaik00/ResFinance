@@ -404,31 +404,34 @@ Once an obligation has been approved, the debtor can enter a partial or full set
 
 Finally, the **Data Freshness and Provenance** panel exposes the group projection version, latest projection rebuild timestamp, and encrypted source-event identifiers. In our demonstration, projection version 21 is derived from 21 encrypted source events, providing traceability between the displayed group balances and their underlying recorded history. Together, ResWallet, ResContract, and ResilientDB transform conventional expense splitting into a cryptographically authorized, contract-enforced, and auditable shared financial management workflow.
 
-### Crypto Intelligence: explore a savings-based scenario
+### Crypto Intelligence: Translate Savings Into Portfolio Scenarios
 
-![Crypto Intelligence showing a November historical research replay with completed BTC/ETH/SOL market prices, seven-day forecast, and model-error visualization.](./assets/images/ResFinance/demo-crypto-november.png)
+![*Figure 16: Crypto Intelligence dashboard showcasing BTC, ETH, and SOL market observations, AI-powered seven-day price forecasts, predicted returns, and historical forecast-error ranges.*](./assets/images/ResFinance/16-Crypto-Intelligence.png)
 
-*Figure 13. November research replay: the market cutoff is November 13, 2026 and the forecast dates are November 14–20. “Current” refers to the replay date, not today's market.*
+The **Crypto Market Overview** displays each asset's observed cutoff price, predicted Day-7 price, and cumulative predicted return. In our demonstration, BTC, ETH, and SOL show predicted seven-day returns of **+0.49%, +0.84%, and +1.03%**, respectively. Switch between BTC, ETH, and SOL to explore their seven-day price forecasts, including the P10 lower, P50 median, and P90 upper trajectories. The **Historical Error Range** visualizes uncertainty derived from held-out model errors. The market forecast uses the latest completed market cutoff of December 4, 2026, independently of the selected savings month.
 
-Choose **November 2026** as the savings month. The market cards show each asset's observed cutoff price, predicted Day-7 price, and cumulative predicted return. Switch the chart between BTC, ETH, and SOL, inspect the forecast dates, and read the freshness warning when present. The Historical Error Range shows past held-out error around the forecast visualization.
+![*Figure 17: Personalized portfolio allocation showcasing savings-based investment capital, risk profiling, model-adjusted asset allocations, predicted portfolio performance, historical model accuracy, and forecast provenance.*](./assets/images/ResFinance/17-Crypto-Intelligence.png)
 
-![Portfolio allocation showing the November Balanced-profile research example, fixed USD cash, exact BTC/ETH/SOL amounts, risk questionnaire, model adjustments, and provenance.](./assets/images/ResFinance/demo-crypto-allocation-november.png)
+The **Savings from Personal Finance** automatically retrieves the available savings of **$4,920** for November 2026. Complete the **Risk Questionnaire** by specifying your investment horizon, risk tolerance, and liquidity needs. In our demonstration, the resulting **Balanced Profile (Risk Score: 67)** generates the following model-adjusted portfolio allocation:
 
-*Figure 14. The retained $1,000 Balanced-profile example allocates $267.20 to BTC, $386.44 to ETH, $146.36 to SOL, and $200.00 to USD cash. These are historical research scenario amounts, not executed holdings.*
+- **BTC:** 27.18% - $1,337.40
+- **ETH:** 38.39% - $1,888.90
+- **SOL:** 14.42% - $709.70
+- **USD Cash Reserve:** 20.00% - $984.00
 
-Available savings fills **Savings from Personal Finance** automatically. Complete the risk questionnaire using your investment horizon, risk tolerance, and liquidity needs, then save the profile. The allocation donut and table show strategic targets, confidence-weighted model adjustments, and reconciled dollar amounts. In the retained November Balanced example, the model's approximately 3.39% blend makes a small adjustment within the 80% crypto sleeve while the 20% cash reserve stays fixed.
+The resulting scenario estimates a seven-day portfolio return of **+0.61%** and volatility of **5.95%**, while maintaining the fixed 20% cash reserve. Users can explore alternative investment amounts through **Analyze Scenario** without modifying their underlying financial records. Finally, **Historical Model Accuracy and Provenance** presents the held-out performance metrics of both Original MSPCIFormer and VASA-MSPCIFormer, alongside the forecast snapshot, inference run, model version, and market cutoff.
 
-To explore a different amount, edit the capital and select **Analyze Scenario**. The table recalculates while the Finance records and default savings source remain unchanged. Finally, expand **Historical Model Accuracy and Provenance** to inspect the Original/VASA errors, selected run, model version, snapshot, and market cutoff. Predicted portfolio return and estimated volatility describe the scenario's assumptions; they do not establish future returns.
+> All portfolio scenarios are read-only and model-informed; they neither execute trades nor guarantee future returns.
 
 ## Our Future Take
 
-The local implementation gives us a foundation for the next stage. We see five directions for further work:
+The current implementation of ResFinance establishes a foundation for further innovation. Looking ahead, we envision three key directions for extending the platform:
 
-1. **Integrate ResToken.** We plan to explore an explicit ResToken integration for future token-related workflows. This would require a reviewed token model, authorization rules, and a clear migration boundary; today's internal settlement credits would not silently become redeemable tokens.
-2. **Move toward production deployment.** We want to make ResFinance usable beyond the local environment. Production remains a future milestone, contingent on the required cloud feasibility review and architecture decision covering failure domains, persistence, recovery, key management, backups, and operations.
-3. **Strengthen forecasting evaluation.** We want longer prospective evaluation, stronger baseline comparisons, regime-specific analysis, and calibrated uncertainty before drawing broader conclusions about model utility. The VASA result gives us a concrete starting point for refining adaptive aggregation.
-4. **Improve explanation and traceability.** We want users to follow an allocation back through its risk target, covariance assumptions, forecast, and source observations, with clearer comparisons between scenarios.
-5. **Make onboarding and shared workflows easier.** We want a smoother wallet setup and recovery experience, more accessible mobile interactions, and clearer obligation reminders, while preserving explicit approval and append-only history.
+1. **Integrate ResToken for Token-Based Settlements:** We aim to explore integration with RoK, the native token outlined in the [ResilientDB Roadmap](https://projects.expolab.org/), extending our existing internal-credit settlement mechanism toward token-based financial workflows. This could enable wallet-authorized token transfers and smart contract-enforced settlements between group members, subject to a clearly defined token model, security review, and migration strategy.
+
+2. **Strengthen Forecasting, Explainability & Traceability:** We plan to further refine VASA-MSPCIFormer through extended prospective evaluation, stronger baseline comparisons, market regime-specific analysis, and calibrated uncertainty estimation. Alongside improving forecasting reliability, we aim to make portfolio scenarios more interpretable by connecting allocation decisions to risk profiles, covariance assumptions, model predictions, and underlying market observations.
+
+3. **Enhance User Experience & Move Toward Production Deployment:** We envision making ResFinance more accessible through simplified wallet onboarding and recovery, mobile-friendly interfaces, intuitive expense-sharing workflows, and automated obligation reminders. We also aim to transition from our local implementation toward a secure, scalable production deployment, supported by robust cloud infrastructure, persistence, fault tolerance, key management, and disaster recovery mechanisms.
 
 ## Conclusion
 
@@ -436,8 +439,60 @@ Building ResFinance taught us that a useful finance application needs more than 
 
 ResilientDB gave us a common persistent foundation, ResWallet gave us an explicit identity and approval boundary, ResContract gave us deterministic settlement rules, and MSPCIFormer gave us a research model we could evaluate and connect to the product. We also learned to retain inconvenient results: VASA was our proposed extension, but the measured comparison selected the original adaptation. That evidence-first approach is the standard we want to carry into ResFinance's next stage.
 
-Explore the [ResFinance repository](https://github.com/haseebshaik00/ResFinance), its [local demo runbook](https://github.com/haseebshaik00/ResFinance/blob/main/docs/local-demo-runbook.md), and the [active research protocol](https://github.com/haseebshaik00/ResFinance/blob/main/docs/research/mspciformer-vasa-phase1-v2.md). We hope the project offers a practical example of how the ResilientDB ecosystem can support a financial workflow whose records, approvals, and model assumptions remain visible.
+## Behind ResFinance: Authorship, Team Contributions & Academic Integrity
 
-**Authors:** [Shaik Haseeb Ur Rahman](https://github.com/haseebshaik00) and [Anish Kataria](https://github.com/AnishK10).
+<table style="width: 100%; border: none !important; border-collapse: collapse; background: transparent;">
+  <tbody style="border: none !important;">
+    <tr style="border: none !important; background: transparent;">
+      <td style="width: 25%; vertical-align: middle; border: none !important; padding-right: 25px; text-align: center;">
+        <a href="https://github.com/haseebshaik00/ResFinance">
+          <img src="./assets/images/ResFinance/0-ResFinance-Logo.png"
+               alt="ResFinance Logo"
+               width="180"
+               style="background-color: #082B53;
+                      border-radius: 40px;
+                      padding: 20px;
+                      box-sizing: border-box;
+                      aspect-ratio: 1 / 1;
+                      object-fit: contain;">
+        </a>
+      </td>
+      <td style="width: 75%; vertical-align: middle; border: none !important; text-align: left;">
+        <a href="https://github.com/haseebshaik00/ResFinance"><strong>ResFinance</strong></a> is the result of our collaborative research and engineering efforts as part of our Master's project in Computer Science at the University of California, Davis. We, <strong>Shaik Haseeb Ur Rahman and Anish Kataria</strong>, affirm the originality of our project-specific contributions, take responsibility for the work presented in this article, and commit to upholding academic and research integrity throughout the project. Both authors approve the content of this article. Existing research, open-source technologies, external datasets, and third-party resources are acknowledged and attributed to their respective sources.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-*Visual credits: Apache ResilientDB and ExpoLab logos come from their official websites; ResFinance and ResWallet marks belong to the project. The three wallet diagrams were supplied for this article. Figure 7 is the original Wiley-hosted paper figure, attributed above. Figure 1 is an AI-generated conceptual illustration. Architecture and research-flow diagrams were created for this article; demonstration screenshots are identified in their captions.*
+Our primary individual contributions are outlined below:
+
+- **Shaik Haseeb Ur Rahman ([GitHub](https://github.com/haseebshaik00) | [LinkedIn](https://www.linkedin.com/in/haseebshaik00/)):** Contributed to the ResilientDB integration, encrypted event persistence, and financial data projections; led the design and development of ResWallet, including wallet identity, cryptographic authentication, secure key management, and signed authorization workflows; and contributed to machine learning research, cryptocurrency forecasting, model experimentation, and evaluation.
+
+- **Anish Kataria ([GitHub](https://github.com/AnishK10) | [LinkedIn](https://www.linkedin.com/in/anish-kataria/)):** Contributed to the ResilientDB integration and blockchain-backed data persistence; led the ResContract integration and development of smart-contract workflows for shared financial obligations, approvals, and internal-credit settlements; and contributed to machine learning research, cryptocurrency forecasting, model experimentation, and evaluation.
+
+> *Together, we collaborated on the overall system architecture, cross-dashboard integration, end-to-end validation, research analysis, and project documentation.*
+
+### Code & Data Availability
+
+The ResFinance source code, implementation details, experimental configurations, and supporting documentation are available in our [**ResFinance | GitHub Repository**](https://github.com/haseebshaik00/ResFinance). To facilitate transparency and reproducibility, we provide the following resources:
+
+- **Project Source Code:** [ResFinance | GitHub](https://github.com/haseebshaik00/ResFinance).
+- **Local Setup & Demonstration:** [Local Demo Runbook](https://github.com/haseebshaik00/ResFinance/blob/main/docs/local-demo-runbook.md).
+
+- **Experimental Methodology & Results:** [Active MSPCIFormer–VASA Research Protocol](https://github.com/haseebshaik00/ResFinance/blob/main/docs/research/mspciformer-vasa-phase1-v2.md).
+
+- **Research Data:** [Coin Metrics Community Dataset](https://github.com/coinmetrics/data), under the [CC BY-NC 4.0 License](https://creativecommons.org/licenses/by-nc/4.0/), and our [Provider Coverage and Terms Review](https://github.com/haseebshaik00/ResFinance/blob/main/docs/provider-terms-review.md).
+
+- **Foundational Research:** [MSPCIFormer — Zhao, Crane, and Bezbradica (2026)](https://onlinelibrary.wiley.com/doi/10.1111/exsy.70343).
+
+- **ResilientDB Ecosystem:** [Apache ResilientDB](https://resilientdb.apache.org/), [ResilientDB Source Code](https://github.com/apache/incubator-resilientdb), [Developer Documentation](https://beacon.expolab.org/docs/resilientdb), [ResilientDB GraphQL](https://github.com/apache/incubator-resilientdb-graphql), [ResVault](https://github.com/apache/incubator-resilientdb-resvault), and [ResContract](https://beacon.resilientdb.com/docs/rescontract).
+
+- **Research Community:** [ExpoLab, UC Davis](https://expolab.org/) and the [ExpoLab Blog](https://blog.expolab.org/).
+
+> **Visual Credits:** The [Apache ResilientDB](https://resilientdb.apache.org/) and [ExpoLab](https://expolab.org/) logos are sourced from their official websites. The [ResFinance](https://github.com/haseebshaik00/ResFinance) and [ResWallet](https://github.com/haseebshaik00/ResFinance/tree/main/reswallet) branding, project diagrams, and demonstration screenshots are project assets. Figure 8 is reproduced from the original [MSPCIFormer paper (Wiley)](https://onlinelibrary.wiley.com/doi/10.1111/exsy.70343), with credit to its authors and publisher.
+
+***Note:** Our active forecasting experiment uses 2,409 aligned daily UTC closing-price observations for BTC, ETH, and SOL, spanning April 10, 2020, through November 13, 2026. Research data and experimental artifacts are persisted in ResilientDB with recorded provenance; raw provider payloads are not committed to GitHub. The linked research protocol documents the data preparation, training, evaluation, and reproduction procedure, subject to applicable provider licensing terms.*
+
+---
+
+We invite readers to explore the [ResFinance Repository](https://github.com/haseebshaik00/ResFinance), follow the [Local Operator Guide](https://github.com/haseebshaik00/ResFinance/blob/main/docs/local-operator-guide.md), and review our [Active Research Protocol](https://github.com/haseebshaik00/ResFinance/blob/main/docs/research/mspciformer-vasa-phase1-v2.md). We hope ResFinance contributes a practical example of how blockchain-backed financial workflows and machine learning research can coexist within the ResilientDB ecosystem, with transparency, accountability, and reproducibility at their core.
