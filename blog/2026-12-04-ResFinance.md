@@ -54,7 +54,7 @@ From an architectural standpoint, ResFinance is built using **React, TypeScript,
 
 The architecture of ResFinance is designed around a clear separation of responsibilities between the client, application services, blockchain infrastructure, and machine learning pipelines. Each component operates within an explicitly defined boundary, ensuring that sensitive cryptographic operations remain client-side, business logic is centrally orchestrated, and financial state remains consistent across the platform.
 
-![*Figure 3: The ResFinance system architecture, illustrating component interactions, cryptographic authorization, backend orchestration, blockchain persistence, smart contract execution, and machine learning workflows.*](./assets/images/ResFinance/resfinance-architecture.png)
+![*Figure 3: The ResFinance system architecture, illustrating component interactions, cryptographic authorization, backend orchestration, blockchain persistence, smart contract execution, and machine learning workflows.*](./assets/images/ResFinance/3-ResFinance-Architecture.png)
 
 - **Client Communication and Cryptographic Authorization:** The frontend communicates with FastAPI through an OpenAPI-generated typed REST client, with requests routed through `/api/v1`. ResWallet maintains an isolated cryptographic signing environment, storing the private seed in encrypted form and retaining unlocked signing keys in the extension's background memory. Authentication challenges and sensitive financial operations are explicitly approved and signed within ResWallet, ensuring that private signing keys never leave the wallet.
 
@@ -72,10 +72,10 @@ Together, these architectural components enable financial actions initiated with
 
 <div style="display: flex; flex-direction: row; justify-content: center; align-items: center; column-gap: 70px; margin: 20px 0;">
   <a href="https://expolab.org/">
-    <img src="./assets/images/ResFinance/expolab-logo.png" alt="ExpoLab" style="width: 280px; display: inline-block; vertical-align: middle; background: #0b1324; padding: 12px; border-radius: 12px;">
+    <img src="./assets/images/ResFinance/4.1-expolab-logo.png" alt="ExpoLab" style="width: 280px; display: inline-block; vertical-align: middle; background: #0b1324; padding: 12px; border-radius: 12px;">
   </a>
   <a href="https://resilientdb.apache.org/">
-    <img src="./assets/images/ResFinance/resilientdb-logo.png" alt="Apache ResilientDB" style="width: 280px; display: inline-block; vertical-align: middle;">
+    <img src="./assets/images/ResFinance/4.2-resilientdb-logo.png" alt="Apache ResilientDB" style="width: 280px; display: inline-block; vertical-align: middle;">
   </a>
 </div>
 
@@ -91,23 +91,24 @@ Our local KV topology consists of 4 replicas and a private client proxy, with Le
 
 Writes also carry idempotency keys. Repeating the same command returns its original result; reusing that key for different content produces a conflict. Expected-version checks reject stale commands. This protects the application from ordinary retries and conflicting edits, while retaining the evidence used to calculate the displayed projection. For research, we use content-addressed storage. Large artifacts are compressed, encrypted, divided into 256 KiB logical chunks and 48 KiB CLI-safe transport segments, and verified by segment, chunk, and full-content hashes on restoration. Public provider observations retain source, retrieval, availability, response-hash, and terms metadata. The complete trained bundle stays in ResilientDB; Git stores source, configuration, and bounded evidence.
 
-### ResWallet: Secure Identity and Cryptographic Authorization
+### ResWallet: Secure Identity & Cryptographic Authorization
 
 <table style="border: none; width: 100%;">
-  <tr>
-    <td style="width: 220px; vertical-align: middle; border: none; padding-right: 25px;">
-      <a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet">
-        <img src="./assets/images/ResFinance/reswallet-logo.png" alt="ResWallet logo" width="200" height="200">
-      </a>
-    </td>
-    <td style="vertical-align: middle; border: none;">
-      <strong><a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet">ResWallet</a> is the custom-built browser identity and signing wallet for ResFinance</strong>, providing an `Ed25519` identity, isolated key management, and explicit approval of sensitive operations rather than cryptocurrency custody. Inspired by <a href="https://github.com/apache/incubator-resilientdb-resvault">ResVault</a>, we redesigned its storage, unlock, communication, and signing mechanisms after identifying private-key exposure through webpage messages, plaintext password persistence, an exportable encryption key stored alongside ciphertext, and broad origin access in the audited revision. Our <a href="https://github.com/haseebshaik00/ResFinance/blob/main/docs/adr/0001-reswallet-hardening-strategy.md">architecture decision</a> documents these findings and the resulting security design; they do not characterize subsequent ResVault releases or imply drop-in compatibility.
-    </td>
-  </tr>
+<tr>
+<td style="width: 220px; vertical-align: middle; border: none; padding-right: 25px; text-align: center;">
+<a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet">
+<img src="./assets/images/ResFinance/5-reswallet-logo.png" alt="ResWallet logo" width="200" height="200">
+</a>
+<br>
+<small><strong>Figure 5:</strong> ResWallet</small>
+</td>
+<td style="vertical-align: middle; border: none;">
+<strong><a href="https://github.com/haseebshaik00/ResFinance/tree/main/reswallet">ResWallet</a> is the custom-built browser identity and signing wallet for ResFinance</strong>, providing an <code>Ed25519</code> identity, isolated key management, and explicit approval of sensitive operations rather than cryptocurrency custody. Inspired by <a href="https://github.com/apache/incubator-resilientdb-resvault">ResVault</a>, we redesigned its storage, unlock, communication, and signing mechanisms after identifying private-key exposure through webpage messages, plaintext password persistence, an exportable encryption key stored alongside ciphertext, and broad origin access in the audited revision. Our <a href="https://github.com/haseebshaik00/ResFinance/blob/main/docs/adr/0001-reswallet-hardening-strategy.md">architecture decision</a> documents these findings and the resulting security design; they do not characterize subsequent ResVault releases or imply drop-in compatibility.
+</td>
+</tr>
 </table>
 
-
-*Figure 5: ResWallet's end-to-end architecture for identity creation, encrypted key storage, challenge-based authentication, and cryptographic authorization.*
+![*Figure 6: ResWallet's end-to-end architecture for identity creation, encrypted key storage, challenge-based authentication, and cryptographic authorization.*](./assets/images/ResFinance/6-ResWallet-Flow.png)
 
 **Wallet Creation:** ResWallet generates or imports a 32-byte seed, derives an Ed25519 keypair, and constructs the wallet address from the last 20 bytes of `SHA-256(public_key)`. Argon2id derives a 256-bit encryption key from the user's password and a random salt, enabling AES-256-GCM encryption of the seed before it is persisted alongside public metadata in Chrome extension storage. No plaintext passwords, seeds, or derived keys are persisted. Unlocked signing material remains exclusively in extension memory and is cleared when the wallet locks, including after five minutes without trusted activity in a visible ResFinance tab, logout, suspension, or restart.
 
@@ -115,83 +116,188 @@ Writes also carry idempotency keys. Repeating the same command returns its origi
 
 **Authentication and Authorization:** ResWallet displays the `auth.login` intent in its own approval popup and signs its canonical JSON representation using Ed25519 only after explicit user approval. FastAPI verifies the signature, identity, challenge, signed context, expiry, and nonce before issuing a wallet-scoped session with a memory-only opaque access token and an HttpOnly, SameSite=Strict refresh cookie. ResilientDB persists refresh-token hashes and append-only session markers; refresh rotates the token, logout revokes the session and locks the wallet, and application reload requires renewed approval. The same signing boundary protects `split.approve`, `credits.fund`, and `settlement.authorize`, while ordinary finance entries use the authenticated session.
 
+### ResContract: Enforcing Shared Obligations & Settlement
 
-### ResContract: enforce shared obligations and settlement
+[ResContract](https://beacon.resilientdb.com/docs/rescontract) provides smart contract tooling and execution within the ResilientDB ecosystem, enabling developers to compile, deploy, invoke, and query Solidity contracts. Our integration uses the [pinned Apache contract source](https://github.com/apache/incubator-resilientdb/tree/4de5cb43686276ace4307f44839a1de920ab524a/ecosystem/smart-contract/rescontract) and its direct native CLI.
 
-[ResContract](https://beacon.resilientdb.com/docs/rescontract) is the ResilientDB ecosystem's smart-contract tooling and execution path. It lets application developers compile, deploy, invoke, and query Solidity contracts against the underlying contract service. Our integration uses the [pinned Apache contract source](https://github.com/apache/incubator-resilientdb/tree/4de5cb43686276ace4307f44839a1de920ab524a/ecosystem/smart-contract/rescontract) and its direct native CLI.
+We implemented [`ResFinanceSettlement.sol`](https://github.com/haseebshaik00/ResFinance/blob/main/blockchain/contracts/ResFinanceSettlement.sol) as the authoritative state machine for shared obligations and internal-credit settlements. The contract is compiled using Solidity 0.8.28 to produce Homestead-compatible bytecode and deployed through Apache's CLI. FastAPI obtains the contract address and gateway caller from a read-only deployment registry, while four private contract replicas and a client proxy operate on a network separate from the application's KV cluster.
 
-We implemented [`ResFinanceSettlement.sol`](https://github.com/haseebshaik00/ResFinance/blob/main/blockchain/contracts/ResFinanceSettlement.sol) as the authoritative obligation and internal-credit state machine. This is a real local deployment: a pinned Solidity 0.8.28 compiler produces Homestead-compatible bytecode, a deployment job invokes Apache's CLI, and FastAPI reads the resulting contract address and gateway caller from a public deployment registry mounted read-only. Four private contract replicas and a client proxy execute the contract on a network separate from the application's KV cluster.
+![*Figure 7: ResContract workflow illustrating shared expense creation, debtor approval, internal-credit settlement, receipt verification, and synchronization of financial projections.*](./assets/images/ResFinance/7-ResContract-Flow.png)
 
-![ResContract flow: create a split and pending obligations, collect debtor decisions, fund internal credits, execute partial or full settlement through a verified FastAPI gateway, then append receipt-backed group and Finance events; reconcile interrupted confirmations.](./assets/images/ResFinance/rescontract-flow.png)
+- **Expense Creation and Obligation Approval:** The payer signs the exact expense split through ResWallet. FastAPI verifies the payer's identity, group membership, allocated shares, and current group version before invoking ResContract to create a `PENDING` obligation for each debtor. Each debtor independently approves or rejects their obligation, transitioning it to `OPEN` or `REJECTED`. Approved obligations appear as payables and receivables in the respective Finance projections, with the corresponding contract receipts attached.
 
-*Figure 6. ResWallet supplies consent, FastAPI verifies the intent, ResContract determines settlement state, and ResilientDB preserves the application evidence.*
+- **Internal-Credit Settlement:** Debtors can fund internal credits and authorize partial or full settlements. ResContract validates the debtor's identity, settlement amount, obligation status, available credits, overpayment restrictions, and replay markers before updating balances. The contract supports six obligation states: `PENDING`, `OPEN`, `PARTIALLY_SETTLED`, `SETTLED`, `REJECTED`, and `CANCELLED`. Internal credits are non-redeemable accounting entries with no cash value.
 
-For an expense, the payer signs the exact split. FastAPI verifies that the signed actor matches the authenticated payer, that each participant belongs to the group, that shares sum to the expense total, and that the group version is current. It then creates one pending contract obligation for each debtor. Each debtor can approve or reject their own share. Approval opens a payable in the debtor's Finance projection and a receivable in the creditor's, with the contract receipt attached.
+- **Cryptographic Authorization and Trust Boundary:** FastAPI verifies Ed25519 signatures before invoking ResContract. The Solidity contract receives verified actor identifiers and intent/nonce hashes rather than independently verifying wallet signatures. The private gateway and restricted contract network form part of this authorization boundary. Group creation and membership are authenticated application events, whereas contract-affecting operations require explicit cryptographic signatures.
 
-A debtor can fund internal credits and authorize a partial or full settlement. The contract checks the debtor, positive amount, obligation status, sufficient credits, overpayment, and replay markers before updating balances and settled amounts. The supported state machine includes `PENDING`, `OPEN`, `PARTIALLY_SETTLED`, `SETTLED`, `REJECTED`, and `CANCELLED`; the dashboard exposes approval, rejection, and partial/full settlement. Credits are non-redeemable accounting entries with no cash value.
+- **Contract Persistence and Restart Durability:** A compatibility patch to the pinned contract service introduces LevelDB persistence for account membership, runtime code, and selector mappings. Credit balances are stored as `logical_balance + 1`, allowing logical zero balances to remain represented by nonzero storage slots across restarts.
 
-There is a deliberate trust boundary here: **FastAPI verifies Ed25519 signatures before invoking ResContract.** The Solidity contract receives verified actor identifiers and intent/nonce hashes; it does not independently verify the wallet signature. The private gateway and network restriction are therefore part of the authorization model. Group creation and membership are authenticated application events, while contract-affecting actions require signatures.
+- **Settlement Confirmation and Reconciliation:** Settlement follows a request-confirmation saga across ResilientDB and ResContract. The backend appends a settlement request, executes the contract, verifies the resulting receipt and obligation state, and appends the confirmation alongside both Finance updates. If execution is interrupted after the contract commits, reconciliation workers recover the missing events idempotently using the stored request and existing receipt. Our local acceptance testing validated this recovery mechanism across interruptions and full-stack restarts without duplicating confirmations.
 
-We also had to address restart durability. Our local compatibility patch moves the pinned contract service to LevelDB and persists account membership, runtime code, and selector mappings. For credit balances, the contract stores `logical_balance + 1`, preserving a logical zero as a nonzero storage slot across restart. These are documented adaptations of the pinned stack, rather than assumptions that a successful in-memory execution is sufficient.
+### From Forecasting Research to a Usable Scenario
 
-Finally, settlement spans two systems, so we use a request/confirmation saga. ResFinance appends a settlement request, calls ResContract, re-queries the receipt and obligation, and then appends the confirmation and both Finance updates. If a process stops after the contract commits, reconciliation finds the unconfirmed request and the existing receipt, then completes the missing events idempotently. Our local acceptance exercised this interruption and full-stack restart without duplicating the confirmation.
+#### Base Paper: MSPCIFormer and its Architecture
 
-### MSPCIFormer: from forecasting research to a usable scenario
+Our forecasting foundation is [*MSPCIFormer: A Multi-Scale Patching Channel-Independent Transformer for Cryptocurrency Price Forecasting*](https://doi.org/10.1111/exsy.70343), by Huali Zhao, Martin Crane, and Marija Bezbradica, published in *Expert Systems* in 2026. The study investigates how a Transformer can capture cryptocurrency price patterns at multiple temporal scales while limiting the influence of unstable cross-asset relationships.
 
-#### The paper and its architecture
+**Research Motivation and Architectural Design**
 
-Our forecasting foundation is [*MSPCIFormer: A Multi-Scale Patching Channel-Independent Transformer for Cryptocurrency Price Forecasting*](https://doi.org/10.1111/exsy.70343), by Huali Zhao, Martin Crane, and Marija Bezbradica, published in *Expert Systems* in 2026. Its architecture combines temporal patches at different scales, a Transformer encoder, and learned aggregation of scale-specific outputs. Processing channels independently reduces forced mixing of asset series whose relationships may change over time. The paper studies BTC, ETH, and ADA targets using eight crypto price series and evaluates multiple forecast horizons with holdout and walk-forward testing.
+- **Multi-Scale Patching:** Historical observations are segmented using different patch lengths, allowing the model to learn temporal patterns at more than one resolution.
+- **Channel-Independent Processing:** Each asset series is encoded separately using shared model parameters, rather than explicitly mixing all assets at each encoding step.
+- **Transformer Encoding:** Each patch representation passes through an encoder with multi-head self-attention and a feed-forward network to produce a scale-specific forecast.
+- **Learnable Aggregation:** Trainable scale weights combine the individual forecasts into a final output. Once trained, the same aggregation weights are reused during inference.
 
-![Original Figure 2 from Zhao, Crane, and Bezbradica: input data enters channel-independent multi-scale patching, Transformer encoding, and an aggregation layer with learnable weights.](./assets/images/ResFinance/mspciformer-paper-figure2.jpg)
+![*Figure 8: MSPCIFormer architecture illustrating channel-independent multi-scale patching, Transformer encoding, and an aggregation layer with learnable weights.*](./assets/images/ResFinance/8-MSPCIFormer.jpg)
 
-*Figure 7. Original MSPCIFormer architecture, reproduced from Figure 2 of [Zhao, Crane, and Bezbradica (2026)](https://doi.org/10.1111/exsy.70343). Source: [Wiley's original figure](https://onlinelibrary.wiley.com/cms/asset/3ab3c31d-2efc-4ace-89f3-74e810a8743e/exsy70343-fig-0002-m.jpg). Credit belongs to the original authors and publisher; this is not a ResFinance diagram.*
+> Original architecture reproduced from Figure 2 of [Zhao, Crane, and Bezbradica (2026)](https://doi.org/10.1111/exsy.70343). <br> Source: [MSPCIFormer Architecture Diagram | Wiley](https://onlinelibrary.wiley.com/cms/asset/3ab3c31d-2efc-4ace-89f3-74e810a8743e/exsy70343-fig-0002-m.jpg). All credit belongs to the original authors and publisher.
 
-Our implementation is a clean-room three-asset adaptation, not an exact reproduction of the paper or copied author-repository code. It uses completed daily BTC, ETH, and SOL prices and directly predicts all seven future daily prices for each asset. The local configuration uses a five-day input window, patch sizes four and five, stride two, a 16-dimensional encoder, two attention heads, one Transformer layer, and dropout of 0.2.
+**Experimental Design and Findings**
 
-#### Our extension: Volatility-Adaptive Scale Aggregation
+- **Dataset:** 1,728 aligned daily observations from Yahoo Finance, covering April 10, 2020 through January 1, 2025. The study uses eight cryptocurrency series (ADA, BNB, BTC, DOGE, ETH, SOL, TRX, and XRP), with BTC, ETH, and ADA as prediction targets.
+- **Evaluation:** A five-day historical input setting is evaluated across 1, 3, 5, 7, and 15-day forecast horizons. The authors use a chronological 70/10/20 train/validation/test split and five expanding-window walk-forward folds.
+- **Metrics:** The study evaluates statistical errors (`MAE`, `MSE`) alongside directional accuracy (`MDA`), Sharpe ratio, and maximum drawdown (`MDD`), distinguishing price accuracy from financial usefulness.
+- **Findings:** The architecture is competitive at several shorter horizons, but performance varies across assets, horizons, and evaluation protocols. The authors identify adaptive scale selection as a direction for future research; their results do not establish consistently profitable trading.
 
-We asked whether a model should combine temporal scales differently when volatility changes. Our proposed extension, **VASA**, adds a small network that converts recent per-asset volatility into scale-logit adjustments. After a softmax, the aggregation weights can vary by input sample and asset. The original adaptation uses global learned scale weights; VASA conditions those weights on recent market behavior. Candidate volatility windows were seven, fourteen, and thirty days, selected using validation data.
+**Our Adaptation of the Base Architecture**
 
-![ResFinance research flow: completed daily BTC/ETH/SOL prices feed the original and VASA adaptations, validation selects a checkpoint, ResilientDB stores the verified bundle, daily ingestion enables inference-only refresh, and forecasts combine with covariance and risk targets for portfolio scenarios.](./assets/images/ResFinance/research-pipeline.png)
+We implemented a clean-room three-asset adaptation rather than an exact reproduction of the published model or a copy of the authors' code. Our implementation takes completed daily BTC, ETH, and SOL prices and directly predicts all seven future daily prices for each asset. The local configuration uses a five-day input window, patch sizes of four and five, stride two, a 16-dimensional encoder, two attention heads, one Transformer layer, and dropout of `0.2`.
 
-*Figure 8. Training and comparison happen in a research run. Daily operation ingests market data and reuses the selected checkpoint for inference.*
+#### Our Novelty: Volatility-Adaptive Scale Aggregation (VASA) MSPCIFormer
 
-Our active experiment used 2,409 aligned daily observations from April 10, 2020 through November 13, 2026. We preserved chronological train/validation/test splits, seven-day embargoes, three expanding walk-forward folds, and seeds 2025, 2026, and 2027. Model selection used validation MAPE, with the final holdout reserved for reporting results. The saved preprocessing parameters prevent the dashboard from fitting a new scaler on future data.
+The original adaptation learns global scale weights during training and reuses them across assets and input samples. Cryptocurrency markets, however, can alternate between relatively stable periods and episodes of heightened volatility. This motivated our research question: **Can recent asset-specific volatility improve forecasting by dynamically adjusting the contribution of each temporal scale?**
 
-| Held-out measure | Original MSPCIFormer adaptation | VASA-MSPCIFormer |
-|---|---:|---:|
-| BTC Day-7 price MAE | $3,582.00 | $3,596.83 |
-| ETH Day-7 price MAE | $173.89 | $174.64 |
-| SOL Day-7 price MAE | $9.0293 | $9.0792 |
-| Seven-day return MAE | 5.8541% | 5.8824% |
-| Directional accuracy | 50.46% | 49.60% |
-| All-horizon MAPE | 4.4252% | 4.4619% |
+> We proposed Volatility-Adaptive Scale Aggregation (`VASA`), an extension to the original MSPCIFormer adaptation that preserves the multi-scale patching and Transformer architecture while modifying the aggregation mechanism.
 
-*These are ResFinance's [November 14 research results](https://github.com/haseebshaik00/ResFinance/blob/main/docs/research/mspciformer-vasa-phase1-v2.md), not the original paper's results or a live performance measure.*
+**How VASA works**
 
-VASA did not improve the primary untouched holdout, and validation selected the original adaptation. We therefore proceeded with the original MSPCIFormer checkpoint for the dashboard and retained VASA as the evaluated research extension. This conclusion is intentionally bounded: it supports selecting between these two implementations under our protocol, not a claim of superiority over all forecasting methods or profitable trading. Directional accuracy close to 50% also makes the limits of the signal clear.
+- **Volatility Estimation:** Calculate recent volatility separately for each asset using historical observations available at the forecast origin. Candidate lookback windows of 7, 14, and 30 days are evaluated using validation data.
+- **Adaptive Scale Logits:** A small neural network maps the volatility features to adjustments of the learned scale logits.
+- **Dynamic Aggregation:** A `softmax` transformation converts the adjusted logits into normalized scale weights, allowing their contributions to vary by asset and input sample.
+- **Forecast Generation:** The adaptive weights combine the same scale-specific predictions to generate a direct seven-day price forecast. The forecasting target remains unchanged, enabling a controlled comparison with the original adaptation.
 
-#### Forecasts, portfolio policy, and daily automation
+**Experimental Protocol and Comparative Evaluation**
 
-The active forecast inputs are **Coin Metrics completed daily prices only**. CoinGecko is retained as a current-quote adapter, but it does not feed the active forecast. Earlier sentiment, on-chain, multimodal, and fifteen-day experiments are archival; they are not part of the dashboard or daily refresh.
+Our active experiment used 2,409 aligned daily observations from April 10, 2020 through November 13, 2026. Both implementations were evaluated under a common chronological protocol with seven-day embargoes, three expanding walk-forward folds, and random seeds `2025`, `2026`, and `2027`. Preprocessing was fitted exclusively on the training data. Model selection used validation `MAPE`, while the final holdout remained untouched until reporting.
 
-The selected checkpoint produces point forecasts. The dashboard's **Historical Error Range** applies empirical P10/P50/P90 held-out residual quantiles to that path. This communicates past model error; it is not a validated 80% prediction interval, and those bands are not portfolio inputs.
+<table style="display: table !important; width: 100% !important; min-width: 100%; table-layout: fixed; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th style="width: 40%; text-align: left;">Held-out measure</th>
+      <th style="width: 30%; text-align: right;">Original MSPCIFormer adaptation</th>
+      <th style="width: 30%; text-align: right;">VASA-MSPCIFormer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BTC Day-7 price MAE</td>
+      <td style="text-align: right;">$3,582.00</td>
+      <td style="text-align: right;">$3,596.83</td>
+    </tr>
+    <tr>
+      <td>ETH Day-7 price MAE</td>
+      <td style="text-align: right;">$173.89</td>
+      <td style="text-align: right;">$174.64</td>
+    </tr>
+    <tr>
+      <td>SOL Day-7 price MAE</td>
+      <td style="text-align: right;">$9.0293</td>
+      <td style="text-align: right;">$9.0792</td>
+    </tr>
+    <tr>
+      <td>Seven-day return MAE</td>
+      <td style="text-align: right;">5.8541%</td>
+      <td style="text-align: right;">5.8824%</td>
+    </tr>
+    <tr>
+      <td>Directional accuracy</td>
+      <td style="text-align: right;">50.46%</td>
+      <td style="text-align: right;">49.60%</td>
+    </tr>
+    <tr>
+      <td>All-horizon MAPE</td>
+      <td style="text-align: right;"><strong>4.4252%</strong></td>
+      <td style="text-align: right;">4.4619%</td>
+    </tr>
+  </tbody>
+</table>
 
-For allocation, the backend calculates each raw Day-7 return as `predicted_price / observed_price - 1`. It estimates Ledoit-Wolf covariance from 365 aligned daily returns and scales it by seven. A long-only conditional crypto optimizer maximizes `expected return − 5 × variance`, with weights summing to one inside the crypto sleeve. CLARABEL is tried first, then SCS on the same objective; failure returns an explicit error.
+*These are ResFinance's [November 14, 2026 research results](https://github.com/haseebshaik00/ResFinance/blob/main/docs/research/mspciformer-vasa-phase1-v2.md), not the original paper's results or a measure of live performance.*
 
-The saved risk questionnaire determines the strategic targets:
+VASA did not demonstrate an improvement on the untouched holdout, and validation `MAPE` independently selected the original adaptation. We therefore deployed the **Original MSPCIFormer checkpoint** for the Crypto Intelligence dashboard and retained VASA as our evaluated research contribution. The findings are specific to these two implementations and the experimental protocol; they do not establish superiority over other forecasting methods. Directional accuracy close to 50% further highlights the limitations of using this forecast as a standalone investment signal.
 
-| Profile | BTC | ETH | SOL | USD cash |
-|---|---:|---:|---:|---:|
-| Conservative | 20% | 15% | 5% | 60% |
-| Balanced | 25% | 40% | 15% | 20% |
-| Growth | 30% | 35% | 25% | 10% |
+#### Our Implementation: Forecasts, Portfolio Policy, and Daily Automation
 
-Investment horizon, risk tolerance, and inverted liquidity needs produce the risk score. The profile fixes total crypto exposure and cash. A confidence factor derived from held-out directional skill and predicted-signal-to-error ratio blends the optimizer's mix with the strategic crypto mix. That factor only refines BTC/ETH/SOL within the chosen sleeve. USD cash stays fixed, and largest-remainder reconciliation makes the final amounts sum exactly to the entered capital. This confidence is a blending policy, not a probability of profit.
+ResFinance translates the selected forecasting model into a read-only portfolio scenario through a reproducible research pipeline, a risk-aware allocation policy, and automated market-data ingestion. Training and model comparison are separated from daily application operation.
 
-Every research run records dataset, code, configuration, dependency, environment, model, and artifact hashes, along with seeds and chronological splits. Checkpoints, preprocessing, predictions, metrics, and figures are persisted and restored through ResilientDB's encrypted blob repository. Public market observations carry provider attribution and the documented non-commercial research terms.
+![*Figure 9: ResFinance’s integrated research-to-portfolio allocation workflow, from offline model evaluation and ResilientDB-backed daily inference to risk-aware optimization, confidence-weighted blending, and final personalized portfolio allocation.*](./assets/images/ResFinance/9-Research-Flow.png)
 
-For daily operation, GitHub Actions schedules the local macOS ARM64 self-hosted runner at **6:00 AM fixed PST**. The wrapper uses the previous PST calendar date as the provider cutoff and checks that it is a completed UTC market day. It fetches and validates BTC/ETH/SOL history through that date, persists an immutable observation archive in ResilientDB, and commits only a bounded dated ingestion receipt. The next forecast read can restore the verified checkpoint and run inference on newer eligible observations; it never retrains per dashboard request. An optional macOS catch-up dispatcher checks for same-day evidence and workflow runs before dispatching a missed run. If coverage is stale, the API retains the real forecast dates and explains why. This workflow depends on the runner, Docker services, provider access, and repository permissions being available.
+**Research Pipeline and Checkpoint Inference**
+
+- **Data Acquisition and Preprocessing:** Fetch completed daily BTC, ETH, and SOL `PriceUSD` observations from Coin Metrics, align them on UTC market dates, and apply the saved log-price preprocessing configuration.
+- **Offline Training and Evaluation:** Train the original and VASA adaptations using the same chronological protocol, embargoes, seeds, and expanding walk-forward folds. Use validation performance to select the checkpoint and report the untouched holdout separately.
+- **Reproducible Artifact Persistence:** Record dataset, code, configuration, dependency, environment, model, and artifact hashes, as well as seeds and chronological splits. Store the run manifest and encrypted checkpoint, preprocessing parameters, predictions, metrics, and figures in ResilientDB's encrypted blob repository.
+- **Daily Data Refresh:** Validate and archive newly completed market observations in ResilientDB without retraining, comparing, or promoting models.
+- **Verified Inference:** Restore the selected checkpoint and its preprocessing parameters, then generate the next seven daily point forecasts from eligible observations. The API preserves the actual data cutoff and forecast dates rather than representing stale forecasts as current.
+- **Forecast Visualization:** The dashboard's Historical Error Range applies empirical `P10/P50/P90` held-out residual quantiles to the point forecast path. These historical error bands are not a validated 80% prediction interval and are not used as portfolio inputs.
+
+**Risk-Aware Portfolio Allocation Workflow**
+
+- **Price Prediction:** The selected MSPCIFormer checkpoint processes the five-day input window and generates seven daily price predictions for each of BTC, ETH, and SOL.
+- **Expected Returns:** Convert each asset's Day-7 point forecast into an expected seven-day return using `μ = P₇ / P₀ − 1`, where `P₀` is the latest eligible observed price and `P₇` is the predicted Day-7 price.
+- **Historical Market Risk:** Estimate Ledoit–Wolf covariance from 365 aligned daily returns and scale it by seven (`Σ₇ = 7 × CovLW`). This captures asset volatility and joint movement.
+- **Mean–Variance Optimization:** Solve the long-only crypto-sleeve objective `maximize μᵀm − 5(mᵀΣ₇m)`, subject to nonnegative weights that sum to one. CVXPY tries `CLARABEL` first, then `SCS` on the same objective; solver failure produces an explicit error.
+- **Model Confidence:** Derive a blending coefficient `c = √(D × E)` from held-out directional skill (`D`) and the predicted-signal-to-error component (`E`). The coefficient controls the forecast's influence on allocation; it is not a probability of accuracy or profit.
+- **User Risk Profile:** Combine investment horizon, risk tolerance, and inverted liquidity needs to determine the saved risk profile. Each profile specifies a strategic allocation across BTC, ETH, SOL, and USD cash.
+- **Weighted Blending:** Let `q` denote total crypto exposure, `s` the strategic weights normalized within the crypto sleeve, and `m` the optimizer's crypto-only weights. Compute `w_crypto = q × [(1 − c)s + cm]`. The cash weight remains fixed at `1 − q`.
+- **Final Allocation:** Apply the blended weights to the entered capital and reconcile fractional cents using the largest-remainder method. The BTC, ETH, SOL, and USD amounts sum exactly to the entered capital. The dashboard presents a hypothetical scenario and does not execute trades.
+
+The strategic targets associated with the saved risk questionnaire are:
+
+<table style="display: table !important; width: 100% !important; min-width: 100%; table-layout: fixed; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th style="width: 28%; text-align: left;">Risk profile</th>
+      <th style="width: 18%; text-align: right;">BTC</th>
+      <th style="width: 18%; text-align: right;">ETH</th>
+      <th style="width: 18%; text-align: right;">SOL</th>
+      <th style="width: 18%; text-align: right;">USD cash</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Conservative</td>
+      <td style="text-align: right;">20%</td>
+      <td style="text-align: right;">15%</td>
+      <td style="text-align: right;">5%</td>
+      <td style="text-align: right;">60%</td>
+    </tr>
+    <tr>
+      <td>Balanced</td>
+      <td style="text-align: right;">25%</td>
+      <td style="text-align: right;">40%</td>
+      <td style="text-align: right;">15%</td>
+      <td style="text-align: right;">20%</td>
+    </tr>
+    <tr>
+      <td>Growth</td>
+      <td style="text-align: right;">30%</td>
+      <td style="text-align: right;">35%</td>
+      <td style="text-align: right;">25%</td>
+      <td style="text-align: right;">10%</td>
+    </tr>
+  </tbody>
+</table>
+
+The strategic profile determines total crypto exposure and the USD cash reserve. Optimization and confidence-weighted blending refine only the BTC, ETH, and SOL composition within that exposure, preserving the user's selected risk profile.
+
+**Daily Automation and Operational Safeguards**
+
+- **Scheduled Ingestion:** GitHub Actions schedules a local macOS ARM64 self-hosted runner at **6:00 AM fixed PST**. The wrapper uses the previous PST calendar date as its cutoff and verifies that it corresponds to a completed UTC market day. Fixed PST does not shift with daylight saving time.
+- **Immutable Observation archive:** Fetch and validate BTC, ETH, and SOL history through the cutoff, persist the observations in ResilientDB, and commit only a bounded dated ingestion receipt to the repository. Public market observations retain provider attribution and documented non-commercial research terms.
+- **Inference-Only Operation:** The next forecast read restores the verified model and saved preprocessing parameters to generate forecasts from newer eligible observations; it does not perform training or model selection.
+- **Catch-up and Failure Handling:** An optional macOS dispatcher checks same-day evidence and workflow runs before dispatching a missed ingestion. If data coverage is stale, the API reports the actual forecast dates and the reason for staleness.
+
+The automation depends on runner availability, Docker services, provider access, and repository permissions. By separating offline research from daily market-data ingestion and inference, ResFinance maintains a traceable path from the selected research checkpoint to the final portfolio scenario without treating a statistical forecast as a guaranteed financial outcome.
 
 ***Bringing the Ecosystem Together:** ResFinance integrates these technologies through FastAPI's application layer, establishing a unified yet modular architecture in which each component retains a distinct responsibility. ResWallet provides cryptographic identity and transaction authorization, ResContract governs obligation and settlement state, MSPCIFormer delivers cryptocurrency price forecasts, and Apache ResilientDB serves as the common persistent foundation across application and research workflows. Together, these technologies enable ResFinance to combine secure financial management, verifiable social transactions, and AI-driven financial intelligence within a single integrated platform.*
 
