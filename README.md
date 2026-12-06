@@ -1,76 +1,81 @@
-# ResFinance
+<h1 align="center">ResFinance</h1>
 
-ResFinance is an AI-powered financial management platform built on ResilientDB, integrating ResWallet (secured wallet authentication built on ResVault) and ResContract (smart contracts) for personal finance management, group expense splitting, auditable settlements, and ML-driven cryptocurrency forecasts with risk-aware portfolio allocation recommendations.
+<p align="center">
+  Personal finance, shared expenses, and crypto research in one connected local experience.
+</p>
 
-> For milestone progress and current readiness, see [`docs/ResFinance-Current-Status.md`](docs/ResFinance-Current-Status.md).
->
-> The canonical eight-milestone convention is defined in [`docs/milestones/milestones.md`](docs/milestones/milestones.md).
+<p align="center">
+  <a href="blog/2026-12-04-ResFinance.md">Read the project story</a> ·
+  <a href="docs/local-demo-runbook.md">Run the local demo</a> ·
+  <a href="docs/ResFinance-Current-Status.md">See current status</a>
+</p>
 
----
+![ResFinance landing page showing ResWallet sign-in and the three dashboards](blog/assets/images/ResFinance/2-ResFinance-Landing-Page.png)
 
-## Core Features & Capabilities
+ResFinance brings **Personal Finance**, **Friends & Groups**, and **Crypto Intelligence** together through a React client, a FastAPI service, Apache ResilientDB, a custom ResWallet extension, and ResContract. Wallet-approved group obligations flow into the financial view; available savings then provides the default capital for read-only research scenarios.
 
-- **Welcome experience:** A responsive overview of the three dashboards and
-  ResilientDB ecosystem, with ResWallet connection required before dashboard access.
-- **Personal Finance:** Append-only income, expenses, budgets, recurring items, savings, and evidence-linked read-only insights.
-- **Friends & Groups:** Shared bill splits, ResWallet-approved
-  obligations, Non-redeemable internal-credit settlement, and Finance updates.
-- **Crypto Intelligence:** BTC/ETH/SOL-only 7-day research forecasts and
-  read-only allocation scenarios based on available savings.
+## Explore the dashboards
 
-## Architecture
+### Personal Finance
 
-![ResFinance architecture and data flow](docs/images/resfinance-architecture-data-flow.png)
+Track income, expenses, budgets, recurring items, and available savings. Smart Savings Insights explains financial activity using evidence from the user's records.
 
-- The React client communicates only with the FastAPI `/api/v1` service.
-- ResWallet holds keys and approves actions.
-- ResContract is authoritative for settlement.
-- Apache ResilientDB is the sole persistent application and research store.
-- Events are encrypted where sensitive, append-only, schema-versioned,
-  idempotent, and reducer-rebuildable.
+![Personal Finance dashboard with savings, transactions, and budgets](blog/assets/images/ResFinance/10-Personal-Finance.png)
 
-## Scope and safety
+### Friends & Groups
 
-- Local implementation is complete, and the project remains limited to local-development and non-commercial research scope. Cloud and production deployment is on hold as of now.
-- USD is the only V1 fiat denomination; money is stored as integer cents.
-- Crypto support is exactly `BTC | ETH | SOL`.
-- Seeds and private keys never leave ResWallet; contract-affecting actions need
-  explicitly approved, backend-verified signed intents.
-- Internal credits are non-redeemable and non-monetary. ResFinance does not
-  transfer fiat or cryptocurrency, trade, custody assets, or provide investment advice.
-- Scenario analysis and AI are read-only.
+Split shared expenses, approve obligations with ResWallet, and reconcile partial or full settlements through ResContract. Confirmed obligations and settlements update Personal Finance.
 
-## Repository layout
+![Friends and Groups dashboard with balances and shared obligations](blog/assets/images/ResFinance/13-Bill-Split.png)
 
-```text
-client/        React and TypeScript application
-reswallet/     ResWallet browser extension
-server/        FastAPI API, domain services, adapters, and workers
-blockchain/    ResContract contracts, gateway adapter, wallet work, and tests
-ml/            Data, features, forecasting, evaluation, and portfolio optimization
-requirements/  Pinned Python dependency sets for development and runtime areas
-tests/         Contract, integration, and end-to-end tests
-docs/          Product, architecture, milestone evidence, and development references
-```
+### Crypto Intelligence
+
+Explore seven-day BTC, ETH, and SOL research forecasts, a wallet-scoped risk profile, and hypothetical allocations across those assets and USD cash. Scenario amounts can be changed without changing Finance records.
+
+![Crypto Intelligence dashboard with market data and seven-day forecasts](blog/assets/images/ResFinance/16-Crypto-Intelligence.png)
+
+## How the pieces connect
+
+![ResFinance architecture showing the client, FastAPI, ResWallet, ResContract, ResilientDB, and research pipeline](blog/assets/images/ResFinance/3-ResFinance-Architecture.png)
+
+1. **ResWallet** keeps seeds and private keys inside the extension and signs explicitly approved actions.
+2. The **React client** calls the generated FastAPI REST client under `/api/v1`; the backend verifies signed intents and coordinates domain workflows.
+3. **ResContract** is authoritative for group obligations and internal-credit settlement. Finance changes after confirmed contract state and receipts.
+4. **Apache ResilientDB** is the sole persistent application and research store. Sensitive records are encrypted, and append-only events can rebuild financial projections.
+5. The **MSPCIFormer adaptation** supports seven-day research forecasts and risk-aware, read-only allocation scenarios.
+
+The [full project article](blog/2026-12-04-ResFinance.md) walks through the architecture, research, end-to-end journey, and additional screenshots. The same article is also available on [Medium](https://medium.com/@haseebshaik00/resfinance-57064e9a54ef).
+
+## Run and verify locally
+
+- [Local Demo Runbook](docs/local-demo-runbook.md) — bring up the local stack and walk through the product.
+- [Local Operator Guide](docs/local-operator-guide.md) — operate, inspect, and troubleshoot the services.
+- [Current Status](docs/ResFinance-Current-Status.md) — milestone evidence, readiness, and known limits.
+
+## Scope
+
+ResFinance is complete for its declared **local development and non-commercial research scope**. Cloud and production deployment remain on hold. V1 uses USD only, stores money as integer cents, and supports exactly `BTC | ETH | SOL` for crypto research. Group settlements use non-redeemable, non-monetary internal credits. ResFinance does not transfer fiat or cryptocurrency, execute trades, hold exchange assets, or provide investment advice; AI and scenario analysis are read-only.
+
+## Repository map
+
+| Path | What it contains |
+| --- | --- |
+| `client/` | React and TypeScript application |
+| `reswallet/` | ResWallet browser extension |
+| `server/` | FastAPI API, domain services, adapters, and workers |
+| `blockchain/` | ResContract contracts, gateway adapter, and tests |
+| `ml/` | Data, features, forecasting, evaluation, and portfolio optimization |
+| `blog/` | Project article and its diagrams, branding, and screenshots |
+| `docs/` | Product, architecture, milestone evidence, and development references |
+| `tests/` | Contract, integration, and end-to-end tests |
 
 ## Documentation
 
-- [ResFinance Blog](https://medium.com/@haseebshaik00/resfinance-57064e9a54ef)
-- [Product Specification](docs/project-spec.md)
-- [Architecture and Implementation Plan](docs/architecture-implementation-plan.md)
-- [Local Demo Runbook](docs/local-demo-runbook.md)
-- [Local Operator Guide](docs/local-operator-guide.md)
-- [REST API Contract](docs/rest-api-contract.md)
-- [Security Contract](docs/security.md)
-- [ResFinance MSPCIFormer Research](docs/research/ResFinance-MSPCIFormer-Research.pdf)
-- [ResFinance Research Flow](docs/research/ResFinance-Research-Flow.pdf)
-- [Provider coverage and terms review](docs/provider-terms-review.md)
-- [ResilientDB ecosystem development references](docs/development-references.md)
-- [Canonical Milestone Convention](docs/milestones/milestones.md)
-- [Milestone Evidence](docs/milestones/)
-- [Current milestone status](docs/ResFinance-Current-Status.md)
-- [Repository instructions for coding agents](AGENTS.md)
+**Product and architecture:** [Product Specification](docs/project-spec.md) · [Architecture and Implementation Plan](docs/architecture-implementation-plan.md) · [REST API Contract](docs/rest-api-contract.md) · [Security Contract](docs/security.md)
 
+**Research:** [MSPCIFormer Research](docs/research/ResFinance-MSPCIFormer-Research.pdf) · [Research Flow](docs/research/ResFinance-Research-Flow.pdf) · [Provider Coverage and Terms](docs/provider-terms-review.md) · [Development References](docs/development-references.md)
+
+**Project record:** [Canonical Milestone Convention](docs/milestones/milestones.md) · [Milestone Evidence](docs/milestones/) · [Repository Instructions](AGENTS.md)
 
 ## Contributors
 
@@ -79,4 +84,4 @@ docs/          Product, architecture, milestone evidence, and development refere
 
 ## License
 
-See [LICENSE](LICENSE) for the repository license.
+See [LICENSE](LICENSE).
