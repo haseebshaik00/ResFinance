@@ -30,15 +30,15 @@ Our motivation came from five gaps we wanted to address in a connected financial
 4. **Uncertainty around shared settlements.** A split is more than dividing a total: participants must agree on their shares, partial settlements must reconcile, and both sides need consistent outstanding balances.
 5. **Financial insights disconnected from affordability and risk.** A price forecast is less useful when it ignores a user's savings, liquidity needs, or the model's own error. We wanted analysis that exposes these assumptions instead of hiding them.
 
-## From Financial Challenges to an Integrated Solution
+## From Financial Challenges to an Integrated Solution - ResFinance
 
 With these problems in mind, we designed **ResFinance** as an integrated financial platform built on four complementary technologies: **Apache ResilientDB, ResWallet, ResContract, and MSPCIFormer**. Together, these technologies enable users to manage their personal finances, create shared expenses, approve and settle obligations, and leverage their available savings to explore cryptocurrency investment scenarios.
 
 Each technology serves a distinct purpose within the platform: **ResilientDB** provides a persistent and verifiable storage layer for financial and research records; **ResWallet** enables secure blockchain-based identity and cryptographic authorization; **ResContract** enforces shared expense obligations and settlement rules through smart contracts; and our **MSPCIFormer** adaptation generates 7-day cryptocurrency forecasts to support risk-aware investment insights. A unified user interface brings these capabilities together, while a **FastAPI** backend orchestrates interactions, validates requests, and maintains consistency across the system.
 
-![*Figure 1: The ResFinance technology ecosystem, illustrating how Apache ResilientDB, ResWallet, ResContract, and MSPCIFormer collectively power a unified, blockchain-enabled, and AI-driven financial platform.*](./assets/images/ResFinance/1-ResFinance-Ecosystem.png)
+![***Figure 1:** The ResFinance technology ecosystem, illustrating how Apache ResilientDB, ResWallet, ResContract, and MSPCIFormer collectively power a unified, blockchain-enabled, and AI-driven financial platform.*](./assets/images/ResFinance/1-ResFinance-Ecosystem.png)
 
-## ResFinance: AI-Powered Intelligent Finance Built on ResilientDB
+## Deep Dive into ResFinance
 
 **ResFinance is an AI-powered finance platform built on ResilientDB, integrating ResWallet, a custom-built blockchain identity wallet, and ResContract-powered smart contracts to enable personal finance management, secure bill splitting, and ML-driven cryptocurrency investment insights.**
 
@@ -46,7 +46,7 @@ At the core of ResFinance are three interconnected dashboards: **Personal Financ
 
 From an architectural standpoint, ResFinance is built using **React, TypeScript, and Vite** for the frontend, supported by a **FastAPI** backend organized as a modular monolith with dedicated domain, application, and infrastructure layers. **Apache ResilientDB** serves as the underlying distributed ledger, preserving encrypted financial records through an append-only, event-driven persistence model. **ResWallet** establishes user identity and enables cryptographic authentication and explicit authorization, while **ResContract** governs shared expense obligations and settlement state transitions. The **MSPCIFormer** forecasting model complements this blockchain infrastructure by providing research-driven cryptocurrency forecasts that inform risk-aware portfolio optimization.
 
-![*Figure 2: The ResFinance landing page, showcasing ResWallet-based authentication and three integrated financial dashboards: Personal Finance, Friends & Groups, and Crypto Intelligence, powered by Apache ResilientDB.*](./assets/images/ResFinance/2-ResFinance-Landing-Page.png)
+![***Figure 2:** The ResFinance landing page, showcasing ResWallet-based authentication and three integrated financial dashboards: Personal Finance, Friends & Groups, and Crypto Intelligence, powered by Apache ResilientDB.*](./assets/images/ResFinance/2-ResFinance-Landing-Page.png)
 
 ***Financial Precision and Operational Boundaries:** Financial accuracy and data consistency are fundamental considerations throughout the implementation of ResFinance. All USD amounts are represented internally as integer cents, while cryptocurrency prices, returns, and portfolio allocation weights are exchanged across API boundaries as validated decimal strings. Numerical model fitting and portfolio optimization are performed in memory, with final monetary allocations reconciled to exact cents, ensuring financial precision while supporting the numerical computations required for machine learning and investment analysis. Shared expense settlements operate using internal credits with no monetary value, while cryptocurrency portfolio allocations are presented as hypothetical investment scenarios for informational purposes. The platform does not facilitate fiat or cryptocurrency transfers, hold exchange assets, or execute trades. Within these operational boundaries, ResFinance demonstrates how **distributed ledger technology, cryptographic identity, smart contracts, and machine learning** can work together to deliver a connected, verifiable, and intelligent financial management experience.*
 
@@ -54,7 +54,7 @@ From an architectural standpoint, ResFinance is built using **React, TypeScript,
 
 The architecture of ResFinance is designed around a clear separation of responsibilities between the client, application services, blockchain infrastructure, and machine learning pipelines. Each component operates within an explicitly defined boundary, ensuring that sensitive cryptographic operations remain client-side, business logic is centrally orchestrated, and financial state remains consistent across the platform.
 
-![*Figure 3: The ResFinance system architecture, illustrating component interactions, cryptographic authorization, backend orchestration, blockchain persistence, smart contract execution, and machine learning workflows.*](./assets/images/ResFinance/3-ResFinance-Architecture.png)
+![***Figure 3:** The ResFinance system architecture, illustrating component interactions, cryptographic authorization, backend orchestration, blockchain persistence, smart contract execution, and machine learning workflows.*](./assets/images/ResFinance/3-ResFinance-Architecture.png)
 
 - **Client Communication and Cryptographic Authorization:** The frontend communicates with FastAPI through an OpenAPI-generated typed REST client, with requests routed through `/api/v1`. ResWallet maintains an isolated cryptographic signing environment, storing the private seed in encrypted form and retaining unlocked signing keys in the extension's background memory. Authentication challenges and sensitive financial operations are explicitly approved and signed within ResWallet, ensuring that private signing keys never leave the wallet.
 
@@ -110,7 +110,7 @@ Writes also carry idempotency keys. Repeating the same command returns its origi
 </tr>
 </table>
 
-![*Figure 6: ResWallet's end-to-end architecture for identity creation, encrypted key storage, challenge-based authentication, and cryptographic authorization.*](./assets/images/ResFinance/6-ResWallet-Flow.png)
+![***Figure 6:** ResWallet's end-to-end architecture for identity creation, encrypted key storage, challenge-based authentication, and cryptographic authorization.*](./assets/images/ResFinance/6-ResWallet-Flow.png)
 
 **Wallet Creation:** ResWallet generates or imports a 32-byte seed, derives an Ed25519 keypair, and constructs the wallet address from the last 20 bytes of `SHA-256(public_key)`. Argon2id derives a 256-bit encryption key from the user's password and a random salt, enabling AES-256-GCM encryption of the seed before it is persisted alongside public metadata in Chrome extension storage. No plaintext passwords, seeds, or derived keys are persisted. Unlocked signing material remains exclusively in extension memory and is cleared when the wallet locks, including after five minutes without trusted activity in a visible ResFinance tab, logout, suspension, or restart.
 
@@ -124,7 +124,7 @@ Writes also carry idempotency keys. Repeating the same command returns its origi
 
 We implemented [`ResFinanceSettlement.sol`](https://github.com/haseebshaik00/ResFinance/blob/main/blockchain/contracts/ResFinanceSettlement.sol) as the authoritative state machine for shared obligations and internal-credit settlements. The contract is compiled using Solidity 0.8.28 to produce Homestead-compatible bytecode and deployed through Apache's CLI. FastAPI obtains the contract address and gateway caller from a read-only deployment registry, while four private contract replicas and a client proxy operate on a network separate from the application's KV cluster.
 
-![*Figure 7: ResContract workflow illustrating shared expense creation, debtor approval, internal-credit settlement, receipt verification, and synchronization of financial projections.*](./assets/images/ResFinance/7-ResContract-Flow.png)
+![***Figure 7:** ResContract workflow illustrating shared expense creation, debtor approval, internal-credit settlement, receipt verification, and synchronization of financial projections.*](./assets/images/ResFinance/7-ResContract-Flow.png)
 
 - **Expense Creation and Obligation Approval:** The payer signs the exact expense split through ResWallet. FastAPI verifies the payer's identity, group membership, allocated shares, and current group version before invoking ResContract to create a `PENDING` obligation for each debtor. Each debtor independently approves or rejects their obligation, transitioning it to `OPEN` or `REJECTED`. Approved obligations appear as payables and receivables in the respective Finance projections, with the corresponding contract receipts attached.
 
@@ -149,9 +149,9 @@ Our forecasting foundation is [*MSPCIFormer: A Multi-Scale Patching Channel-Inde
 - **Transformer Encoding:** Each patch representation passes through an encoder with multi-head self-attention and a feed-forward network to produce a scale-specific forecast.
 - **Learnable Aggregation:** Trainable scale weights combine the individual forecasts into a final output. Once trained, the same aggregation weights are reused during inference.
 
-![*Figure 8: MSPCIFormer architecture illustrating channel-independent multi-scale patching, Transformer encoding, and an aggregation layer with learnable weights.*](./assets/images/ResFinance/8-MSPCIFormer.jpg)
+![***Figure 8:** MSPCIFormer architecture illustrating channel-independent multi-scale patching, Transformer encoding, and an aggregation layer with learnable weights.*](./assets/images/ResFinance/8-MSPCIFormer.jpg)
 
-> Original architecture reproduced from Figure 2 of [Zhao, Crane, and Bezbradica (2026)](https://doi.org/10.1111/exsy.70343). <br> Source: [MSPCIFormer Architecture Diagram | Wiley](https://onlinelibrary.wiley.com/cms/asset/3ab3c31d-2efc-4ace-89f3-74e810a8743e/exsy70343-fig-0002-m.jpg). All credit belongs to the original authors and publisher.
+> Original architecture reproduced from **Figure 2** of [Zhao, Crane, and Bezbradica (2026)](https://doi.org/10.1111/exsy.70343). <br> Source: [MSPCIFormer Architecture Diagram | Wiley](https://onlinelibrary.wiley.com/cms/asset/3ab3c31d-2efc-4ace-89f3-74e810a8743e/exsy70343-fig-0002-m.jpg). All credit belongs to the original authors and publisher.
 
 **Experimental Design and Findings**
 
@@ -231,7 +231,7 @@ VASA did not demonstrate an improvement on the untouched holdout, and validation
 
 ResFinance translates the selected forecasting model into a read-only portfolio scenario through a reproducible research pipeline, a risk-aware allocation policy, and automated market-data ingestion. Training and model comparison are separated from daily application operation.
 
-![*Figure 9: ResFinance’s integrated research-to-portfolio allocation workflow, from offline model evaluation and ResilientDB-backed daily inference to risk-aware optimization, confidence-weighted blending, and final personalized portfolio allocation.*](./assets/images/ResFinance/9-Research-Flow.png)
+![***Figure 9:** ResFinance’s integrated research-to-portfolio allocation workflow, from offline model evaluation and ResilientDB-backed daily inference to risk-aware optimization, confidence-weighted blending, and final personalized portfolio allocation.*](./assets/images/ResFinance/9-Research-Flow.png)
 
 **Research Pipeline and Checkpoint Inference**
 
@@ -309,11 +309,11 @@ The best way to understand the product is to follow the three dashboards in orde
 
 ### Personal Finance: Understand The Savings Behind the Number
 
-![*Figure 10: Personal Finance Dashboard for November 2026, showcasing the current balance, monthly income, expenses, available savings, and management of transactions, monthly budgets, and recurring commitments.*](./assets/images/ResFinance/10-personal-finance.png)
+![***Figure 10:** Personal Finance Dashboard for November 2026, showcasing the current balance, monthly income, expenses, available savings, and management of transactions, monthly budgets, and recurring commitments.*](./assets/images/ResFinance/10-personal-finance.png)
 
 The top summary cards distinguish the all-time recorded current balance from the selected month's income, expenses, and available savings. In our demonstration, the user has a current balance of **$10,350**, with **$6,000 in monthly income**, **$580 in recorded expenses**, and **$4,920 in available savings** after accounting for recurring commitments and obligations. Expand **Add A Finance Record (Update Your Ledger)** to record income or expenses, establish category-specific monthly budgets, or define recurring income and expense items. A recorded transaction can reference its corresponding recurring entry, preventing the same financial commitment from being counted twice in the savings calculation. Every saved change appends an encrypted, auditable event to ResilientDB, preserving the underlying financial history.
 
-![*Figure 11: Financial activity and Trends for November 2026, illustrating monthly cash flow, transaction history, budget utilization, recurring commitments, category-wise spending, running daily balance, and six-month cash-flow patterns.*](./assets/images/ResFinance/11-personal-finance.png)
+![***Figure 11:** Financial activity and Trends for November 2026, illustrating monthly cash flow, transaction history, budget utilization, recurring commitments, category-wise spending, running daily balance, and six-month cash-flow patterns.*](./assets/images/ResFinance/11-personal-finance.png)
 
 The **Cash Flow** panel provides a visual breakdown of monthly income, expenses, and projected savings while explicitly identifying the components used in the savings calculation. **Recent Transactions** presents the recorded financial ledger, while **Budgets & Commitments** compares actual spending against category-specific monthly limits and lists recurring financial commitments and obligations. For instance, the demonstration shows **$235 spent against a $300 Food & Groceries budget**, leaving $65 available within that category, while Utilities has reached $225 of its $250 monthly limit. A recurring apartment rent commitment of $500 is also accounted for in the projected savings calculation.
 
@@ -343,7 +343,7 @@ The **Your Financial Trends** section provides three complementary visualization
 
 Together, these visualizations transform individual ledger entries into an interpretable picture of the user's financial activity, spending behavior, and savings capacity.
 
-![*Figure 12: Smart Savings Insights for November 2026, showcasing natural-language financial queries, evidence-grounded explanations, verified savings calculations, deterministic template fallback, and transparent data freshness and provenance.*](./assets/images/ResFinance/12-personal-finance.png)
+![***Figure 12:** Smart Savings Insights for November 2026, showcasing natural-language financial queries, evidence-grounded explanations, verified savings calculations, deterministic template fallback, and transparent data freshness and provenance.*](./assets/images/ResFinance/12-personal-finance.png)
 
 The **Smart Savings Insights** section introduces a read-only, AI-assisted interface through which users can ask natural-language questions about their recorded savings, budgets, recurring commitments, shared obligations, and cryptocurrency analysis. In our demonstration, the user asks, *"How can I improve my savings?"* The assistant retrieves authorized financial evidence and presents three verified findings based on 10 source records:
 
@@ -359,7 +359,7 @@ The **Data Freshness and Provenance** panel further exposes the projection versi
 
 ### Friends & Groups: Turn A Bill Split Into An Agreed Obligation
 
-![*Figure 13: Friends & Groups dashboard showcasing the group network, individual net balances, effective payables and receivables, funded internal credits, and active group obligations.*](./assets/images/ResFinance/13-Bill-Split.png)
+![***Figure 13:** Friends & Groups dashboard showcasing the group network, individual net balances, effective payables and receivables, funded internal credits, and active group obligations.*](./assets/images/ResFinance/13-Bill-Split.png)
 
 The **Friends & Groups** dashboard extends personal financial management to collaborative expense sharing, enabling users to create groups, split expenses, track outstanding obligations, and settle approved debts through ResContract. Start by creating a group using **New Group**, assigning yourself a display name, and adding friends through their wallet addresses. The group owner controls membership, while each participant is associated with their cryptographically authenticated wallet identity. The **Your Groups Network** panel aggregates approved obligations across all groups. In our demonstration, the user participates in **2 groups with 4 connections**, holds **$125 in funded internal credits**, and has **$150 in effective payables** and **$150 in effective receivables**.
 
@@ -371,7 +371,7 @@ The **Net Balances** panel provides a counterparty-level breakdown of these obli
 
 Selecting an active group provides a more granular view of its financial activity. In our demonstration, the **Tahoe Trip** group consists of 5 members, with $125 in available internal credits, $250 in approved outstanding payables, and $250 in approved outstanding receivables. Unlike the group-specific totals, the network-level effective balances account for offsetting approved obligations with individual counterparties.
 
-![*Figure 14: Group management interface illustrating wallet-based member addition, internal credit funding, and shared expense creation through equal or exact-amount splits with ResWallet authorization.*](./assets/images/ResFinance/14-Bill-Split.png)
+![***Figure 14:** Group management interface illustrating wallet-based member addition, internal credit funding, and shared expense creation through equal or exact-amount splits with ResWallet authorization.*](./assets/images/ResFinance/14-Bill-Split.png)
 
 Expand **Update the Group - Add Member, Expense & Fund Credits** to access three core group management operations:
 
@@ -386,7 +386,7 @@ The connected wallet is treated as the payer when creating an expense. Users can
 
 The payer's own share does not create a debt. Once the split is configured, select **Approve split in ResWallet** to review and cryptographically authorize the proposed expense. The resulting obligations are presented to the respective participants, who can independently approve or reject their own shares. This ensures that a proposed expense does not automatically become an agreed financial obligation without the debtor's authorization. ResWallet provides the cryptographic authorization layer, while ResContract enforces the obligation lifecycle and settlement rules. Internal credits are strictly non-redeemable, non-monetary ledger units denominated in USD for accounting purposes. Funding credits does not charge a bank account, transfer fiat currency, or purchase cryptocurrency.
 
-![*Figure 15: Group activity and contract history displaying pending, open, and settled obligations, partial and full settlement controls, expense and notification tabs, and encrypted source-event provenance.*](./assets/images/ResFinance/15-Bill-Split.png)
+![***Figure 15:** Group activity and contract history displaying pending, open, and settled obligations, partial and full settlement controls, expense and notification tabs, and encrypted source-event provenance.*](./assets/images/ResFinance/15-Bill-Split.png)
 
 The **Group Activity** section provides a consolidated view of the group's contract state and historical activity through three dedicated tabs:
 
@@ -406,11 +406,11 @@ Finally, the **Data Freshness and Provenance** panel exposes the group projectio
 
 ### Crypto Intelligence: Translate Savings Into Portfolio Scenarios
 
-![*Figure 16: Crypto Intelligence dashboard showcasing BTC, ETH, and SOL market observations, AI-powered seven-day price forecasts, predicted returns, and historical forecast-error ranges.*](./assets/images/ResFinance/16-Crypto-Intelligence.png)
+![***Figure 16:** Crypto Intelligence dashboard showcasing BTC, ETH, and SOL market observations, AI-powered seven-day price forecasts, predicted returns, and historical forecast-error ranges.*](./assets/images/ResFinance/16-Crypto-Intelligence.png)
 
 The **Crypto Market Overview** displays each asset's observed cutoff price, predicted Day-7 price, and cumulative predicted return. In our demonstration, BTC, ETH, and SOL show predicted seven-day returns of **+0.49%, +0.84%, and +1.03%**, respectively. Switch between BTC, ETH, and SOL to explore their seven-day price forecasts, including the P10 lower, P50 median, and P90 upper trajectories. The **Historical Error Range** visualizes uncertainty derived from held-out model errors. The market forecast uses the latest completed market cutoff of December 4, 2026, independently of the selected savings month.
 
-![*Figure 17: Personalized portfolio allocation showcasing savings-based investment capital, risk profiling, model-adjusted asset allocations, predicted portfolio performance, historical model accuracy, and forecast provenance.*](./assets/images/ResFinance/17-Crypto-Intelligence.png)
+![***Figure 17:** Personalized portfolio allocation showcasing savings-based investment capital, risk profiling, model-adjusted asset allocations, predicted portfolio performance, historical model accuracy, and forecast provenance.*](./assets/images/ResFinance/17-Crypto-Intelligence.png)
 
 The **Savings from Personal Finance** automatically retrieves the available savings of **$4,920** for November 2026. Complete the **Risk Questionnaire** by specifying your investment horizon, risk tolerance, and liquidity needs. In our demonstration, the resulting **Balanced Profile (Risk Score: 67)** generates the following model-adjusted portfolio allocation:
 
@@ -427,7 +427,7 @@ The resulting scenario estimates a seven-day portfolio return of **+0.61%** and 
 
 The current implementation of ResFinance establishes a foundation for further innovation. Looking ahead, we envision three key directions for extending the platform:
 
-1. **Integrate ResToken for Token-Based Settlements:** We aim to explore integration with RoK, the native token outlined in the [ResilientDB Roadmap](https://projects.expolab.org/), extending our existing internal-credit settlement mechanism toward token-based financial workflows. This could enable wallet-authorized token transfers and smart contract-enforced settlements between group members, subject to a clearly defined token model, security review, and migration strategy.
+1. **Integrate ResToken for Token-Based Settlements:** We aim to explore integration with ResToken, the native token outlined in the [ResilientDB Roadmap](https://projects.expolab.org/), extending our existing internal-credit settlement mechanism toward token-based financial workflows. This could enable wallet-authorized token transfers and smart contract-enforced settlements between group members, subject to a clearly defined token model, security review, and migration strategy.
 
 2. **Strengthen Forecasting, Explainability & Traceability:** We plan to further refine VASA-MSPCIFormer through extended prospective evaluation, stronger baseline comparisons, market regime-specific analysis, and calibrated uncertainty estimation. Alongside improving forecasting reliability, we aim to make portfolio scenarios more interpretable by connecting allocation decisions to risk profiles, covariance assumptions, model predictions, and underlying market observations.
 
@@ -489,7 +489,7 @@ The ResFinance source code, implementation details, experimental configurations,
 
 - **Research Community:** [ExpoLab, UC Davis](https://expolab.org/) and the [ExpoLab Blog](https://blog.expolab.org/).
 
-> **Visual Credits:** The [Apache ResilientDB](https://resilientdb.apache.org/) and [ExpoLab](https://expolab.org/) logos are sourced from their official websites. The [ResFinance](https://github.com/haseebshaik00/ResFinance) and [ResWallet](https://github.com/haseebshaik00/ResFinance/tree/main/reswallet) branding, project diagrams, and demonstration screenshots are project assets. Figure 8 is reproduced from the original [MSPCIFormer paper (Wiley)](https://onlinelibrary.wiley.com/doi/10.1111/exsy.70343), with credit to its authors and publisher.
+> **Visual Credits:** The [Apache ResilientDB](https://resilientdb.apache.org/) and [ExpoLab](https://expolab.org/) logos are sourced from their official websites. The [ResFinance](https://github.com/haseebshaik00/ResFinance) and [ResWallet](https://github.com/haseebshaik00/ResFinance/tree/main/reswallet) branding, project diagrams, and demonstration screenshots are project assets. **Figure 8** is reproduced from the original [MSPCIFormer paper (Wiley)](https://onlinelibrary.wiley.com/doi/10.1111/exsy.70343), with credit to its authors and publisher.
 
 ***Note:** Our active forecasting experiment uses 2,409 aligned daily UTC closing-price observations for BTC, ETH, and SOL, spanning April 10, 2020, through November 13, 2026. Research data and experimental artifacts are persisted in ResilientDB with recorded provenance; raw provider payloads are not committed to GitHub. The linked research protocol documents the data preparation, training, evaluation, and reproduction procedure, subject to applicable provider licensing terms.*
 
