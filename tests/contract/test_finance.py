@@ -1,13 +1,21 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import UTC, date, datetime
 
 import pytest
 from fastapi.testclient import TestClient
 
 from server.app.application.finance import FinanceRejected, FinanceService
-from server.app.domain.finance import EntryDirection, ObligationDirection
+from server.app.domain.finance import (
+    EntryDirection,
+    FinanceProjection,
+    Obligation,
+    ObligationDirection,
+    Transaction,
+    summarize_month,
+)
 from server.app.infrastructure.encryption import AesGcmCipher
 from server.app.infrastructure.event_repository import (
     AggregateVersionConflict,
@@ -152,7 +160,7 @@ def test_finance_projection_rebuilds_exact_savings_budgets_and_obligations() -> 
     assert summary.receivable_minor_units == 30_000
     assert summary.projected_savings_minor_units == 270_000
     assert summary.available_savings_minor_units == 270_000
-    assert summary.savings_formula_version == "finance-savings-v1"
+    assert summary.savings_formula_version == "finance-savings-v2"
     assert summary.savings_calculation_id.startswith("savings_")
     assert summary.projection_version == 8
     assert summary.budget_statuses[0].status == "near_limit"
@@ -170,6 +178,88 @@ def test_finance_projection_rebuilds_exact_savings_budgets_and_obligations() -> 
     persisted = "".join(store.values.values())
     assert "October salary" not in persisted
     assert "Expected monthly groceries" not in persisted
+
+
+def test_outstanding_obligations_carry_into_later_months_until_settled() -> None:
+    payable = Obligation(
+        obligation_id="november-payable",
+        direction=ObligationDirection.PAYABLE,
+        amount_minor_units=50_000,
+        settled_minor_units=0,
+        due_on=date(2026, 11, 20),
+        source_event_id="november-payable-event",
+        contract_receipt="november-payable-receipt",
+    )
+    receivable = Obligation(
+        obligation_id="november-receivable",
+        direction=ObligationDirection.RECEIVABLE,
+        amount_minor_units=20_000,
+        settled_minor_units=0,
+        due_on=date(2026, 11, 25),
+        source_event_id="november-receivable-event",
+        contract_receipt="november-receivable-receipt",
+    )
+    future_payable = replace(
+        payable,
+        obligation_id="january-payable",
+        due_on=date(2027, 1, 10),
+        source_event_id="january-payable-event",
+    )
+    december_income = Transaction(
+        transaction_id="december-income",
+        direction=EntryDirection.INCOME,
+        category_id="salary",
+        amount_minor_units=100_000,
+        occurred_on=date(2026, 12, 1),
+        description="December income",
+        recurring_entry_id=None,
+        voided=False,
+        source_event_id="december-income-event",
+    )
+    projection = FinanceProjection(
+        transactions={december_income.transaction_id: december_income},
+        obligations={
+            item.obligation_id: item
+            for item in (payable, receivable, future_payable)
+        },
+    )
+
+    october = summarize_month(projection, month="2026-10")
+    november = summarize_month(projection, month="2026-11")
+    december = summarize_month(projection, month="2026-12")
+    assert (october.payable_minor_units, october.receivable_minor_units) == (0, 0)
+    assert (november.payable_minor_units, november.receivable_minor_units) == (
+        50_000,
+        20_000,
+    )
+    assert (december.payable_minor_units, december.receivable_minor_units) == (
+        50_000,
+        20_000,
+    )
+    assert december.actual_savings_minor_units == 100_000
+    assert december.projected_savings_minor_units == 70_000
+    assert december.available_savings_minor_units == 70_000
+    assert "january-payable-event" not in december.source_event_ids
+
+    partially_settled = replace(payable, settled_minor_units=20_000)
+    projection = replace(
+        projection,
+        obligations={**projection.obligations, payable.obligation_id: partially_settled},
+    )
+    december = summarize_month(projection, month="2026-12")
+    assert december.payable_minor_units == 30_000
+    assert december.available_savings_minor_units == 90_000
+
+    projection = replace(
+        projection,
+        obligations={
+            **projection.obligations,
+            payable.obligation_id: replace(payable, settled_minor_units=50_000),
+        },
+    )
+    december = summarize_month(projection, month="2026-12")
+    assert december.payable_minor_units == 0
+    assert december.available_savings_minor_units == 120_000
 
 
 def test_finance_writes_are_idempotent_versioned_and_compensating() -> None:
@@ -315,7 +405,7 @@ def test_authenticated_finance_api_exposes_projection_and_provenance() -> None:
         "Medical Bills",
         "Miscellaneous",
     }
-    assert body["summary"]["savings"]["formula_version"] == "finance-savings-v1"
+    assert body["summary"]["savings"]["formula_version"] == "finance-savings-v2"
     assert len(body["provenance"]["source_event_ids"]) == 3
     assert body["budgets"] == [
         {

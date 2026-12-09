@@ -16,7 +16,7 @@ const overview = {
       actual: { currency: "USD", minor_units: 410000 },
       projected: { currency: "USD", minor_units: 270000 },
       available: { currency: "USD", minor_units: 270000 },
-      formula_version: "finance-savings-v1",
+      formula_version: "finance-savings-v2",
       calculation_id: "savings_e2e",
       source_event_ids: [
         "evt_income",
@@ -775,7 +775,7 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
   await expect(
     page
       .locator(".summary-grid")
-      .getByText("finance-savings-v1", { exact: true }),
+      .getByText("finance-savings-v2", { exact: true }),
   ).toHaveCount(0);
 
   await expect(
@@ -813,7 +813,7 @@ test("renders exact balances, budget alert, savings, and provenance", async ({
   await expect(page.getByText(/Projection v8 rebuilt through/)).toBeVisible();
   await expect(page.getByText(/Fact bundle facts_finance_e2e/)).toBeVisible();
   await expect(
-    page.getByText("finance-savings-v1", { exact: true }),
+    page.getByText("finance-savings-v2", { exact: true }),
   ).toBeVisible();
   await expect(page.getByText("savings_e2e")).toBeVisible();
   await expect(page.getByText(/5 source event/)).toBeVisible();

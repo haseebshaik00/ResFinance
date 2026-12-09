@@ -345,6 +345,12 @@ def test_multi_user_partial_and_full_settlement_reconciles_after_crash() -> None
     payer_finance = finance.overview(actor_address=payer["address"], month="2026-10")
     assert debtor_finance.summary.payable_minor_units == 6_000
     assert payer_finance.summary.receivable_minor_units == 6_000
+    assert finance.overview(
+        actor_address=debtor["address"], month="2026-11"
+    ).summary.payable_minor_units == 6_000
+    assert finance.overview(
+        actor_address=payer["address"], month="2026-11"
+    ).summary.receivable_minor_units == 6_000
 
     fund_parameters = {
         "group_id": "friends",
@@ -407,6 +413,12 @@ def test_multi_user_partial_and_full_settlement_reconciles_after_crash() -> None
     partially_settled = after_partial.obligations[obligation.obligation_id]
     assert partially_settled.status == ObligationStatus.PARTIALLY_SETTLED
     assert partially_settled.outstanding_minor_units == 4_000
+    assert finance.overview(
+        actor_address=debtor["address"], month="2026-11"
+    ).summary.payable_minor_units == 4_000
+    assert finance.overview(
+        actor_address=payer["address"], month="2026-11"
+    ).summary.receivable_minor_units == 4_000
 
     full_parameters = {
         "group_id": "friends",
@@ -456,6 +468,12 @@ def test_multi_user_partial_and_full_settlement_reconciles_after_crash() -> None
     ).summary.payable_minor_units == 0
     assert finance.overview(
         actor_address=payer["address"], month="2026-10"
+    ).summary.receivable_minor_units == 0
+    assert finance.overview(
+        actor_address=debtor["address"], month="2026-11"
+    ).summary.payable_minor_units == 0
+    assert finance.overview(
+        actor_address=payer["address"], month="2026-11"
     ).summary.receivable_minor_units == 0
 
 

@@ -2008,7 +2008,7 @@
             "type": "string"
           },
           "formula_version": {
-            "const": "finance-savings-v1",
+            "const": "finance-savings-v2",
             "title": "Formula Version",
             "type": "string"
           },

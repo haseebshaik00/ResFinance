@@ -158,7 +158,7 @@ def main() -> int:
             or cast(dict[str, Any], summary["expense"])["minor_units"] != 90_000
             or cast(dict[str, Any], summary["balance"])["minor_units"] != 410_000
             or cast(dict[str, Any], savings["projected"])["minor_units"] != 260_000
-            or savings["formula_version"] != "finance-savings-v1"
+            or savings["formula_version"] != "finance-savings-v2"
             or budget_statuses[0]["status"] != "near_limit"
         ):
             raise RuntimeError("live Finance API projection did not reconcile")

@@ -24,7 +24,7 @@ function overview(
         actual: money(410_000),
         projected: money(410_000),
         available: money(410_000),
-        formula_version: "finance-savings-v1",
+        formula_version: "finance-savings-v2",
         calculation_id: "path_test",
         source_event_ids: [],
       },

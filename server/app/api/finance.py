@@ -178,7 +178,7 @@ class SavingsModel(BaseModel):
     actual: MoneyModel
     projected: MoneyModel
     available: MoneyModel
-    formula_version: Literal["finance-savings-v1"]
+    formula_version: Literal["finance-savings-v2"]
     calculation_id: str
     source_event_ids: list[str]
 
@@ -479,7 +479,7 @@ def _overview_response(value: FinanceOverview) -> FinanceOverviewModel:
                 actual=_money(summary.actual_savings_minor_units),
                 projected=_money(summary.projected_savings_minor_units),
                 available=_money(summary.available_savings_minor_units),
-                formula_version="finance-savings-v1",
+                formula_version="finance-savings-v2",
                 calculation_id=summary.savings_calculation_id,
                 source_event_ids=list(summary.source_event_ids),
             ),

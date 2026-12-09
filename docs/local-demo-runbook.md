@@ -225,7 +225,7 @@ Show:
 4. The transaction list.
 5. **Calculation and source provenance**.
 
-Call out `finance-savings-v1` and the source-event count. Explain that money is
+Call out `finance-savings-v2` and the source-event count. Explain that money is
 stored as integer USD cents and that the displayed `$4,000.00` becomes the
 default Crypto Intelligence capital later in the demo.
 

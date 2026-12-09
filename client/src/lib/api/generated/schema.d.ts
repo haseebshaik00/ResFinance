@@ -1190,7 +1190,7 @@ export interface components {
              * Formula Version
              * @constant
              */
-            formula_version: "finance-savings-v1";
+            formula_version: "finance-savings-v2";
             projected: components["schemas"]["MoneyModel"];
             /** Source Event Ids */
             source_event_ids: string[];

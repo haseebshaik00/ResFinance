@@ -97,7 +97,7 @@ test("shows evidence-linked insights, notifications, and safe refusals", async (
             actual: { currency: "USD", minor_units: 0 },
             projected: { currency: "USD", minor_units: 0 },
             available: { currency: "USD", minor_units: 0 },
-            formula_version: "finance-savings-v1",
+            formula_version: "finance-savings-v2",
             calculation_id: "insights-e2e",
             source_event_ids: [],
           },

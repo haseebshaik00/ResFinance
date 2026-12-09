@@ -1,6 +1,6 @@
 # ResFinance Current Status
 
-Last updated: 2026-12-02
+Last updated: 2026-12-09
 
 ResFinance uses the eight-milestone convention in
 [`milestones/milestones.md`](milestones/milestones.md). Milestones 1–7 are complete for the
@@ -83,7 +83,10 @@ Evidence:
 - Delivered encrypted append-only Finance records, the fixed category catalog,
   income and expenses, budgets, recurring entries, compensating corrections,
   contract-backed receivables/payables, exact integer-cent summaries, and the
-  versioned `finance-savings-v1` calculation.
+  original versioned `finance-savings-v1` calculation.
+- Updated the current calculation to `finance-savings-v2`: outstanding
+  receivables and payables carry into later monthly projections until confirmed
+  settlement, while future-due obligations remain excluded from earlier months.
 - Added the authenticated Personal Finance dashboard, ledger-driven analytics,
   accessible states and charts, correction workflows, and consolidated data
   freshness and provenance.

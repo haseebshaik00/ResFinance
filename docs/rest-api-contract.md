@@ -82,7 +82,7 @@ Access tokens are opaque and held only in API/browser process memory. Refresh to
 - `POST /api/v1/finance/recurring` appends a monthly recurring entry.
 - `POST /api/v1/finance/recurring/{id}/deactivate` appends a deactivation event.
 
-There is intentionally no public obligation-write endpoint. Receivables and payables enter Finance only through the application service after confirmed ResContract state, with a source event and contract receipt. Finance responses expose formula version `finance-savings-v1`, a deterministic savings calculation ID, projection freshness, and source event IDs.
+There is intentionally no public obligation-write endpoint. Receivables and payables enter Finance only through the application service after confirmed ResContract state, with a source event and contract receipt. Finance responses expose formula version `finance-savings-v2`, a deterministic savings calculation ID, projection freshness, and source event IDs. Outstanding obligations with a due date remain in projected and available savings for that due month and later months until confirmed settlement; future-due obligations do not enter earlier months. Undated obligations remain included while outstanding.
 
 ## Groups and contractual settlement
 

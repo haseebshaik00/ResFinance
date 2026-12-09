@@ -160,7 +160,7 @@ class InsightsService:
                 "savings.available",
                 "savings",
                 f"Available savings for {month} are {_usd(summary.available_savings_minor_units)}.",
-                "finance-savings-v1",
+                summary.savings_formula_version,
                 summary.source_event_ids,
                 summary.as_of_utc,
             ),
@@ -176,9 +176,10 @@ class InsightsService:
             self._fact(
                 "savings.projected",
                 "savings",
-                "Projected savings after recurring items and due obligations are "
+                "Projected savings after recurring items and outstanding obligations "
+                "due by this month are "
                 f"{_usd(summary.projected_savings_minor_units)}.",
-                "finance-savings-v1",
+                summary.savings_formula_version,
                 summary.source_event_ids,
                 summary.as_of_utc,
             ),

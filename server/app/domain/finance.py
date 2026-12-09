@@ -9,7 +9,7 @@ from typing import Literal
 
 from server.app.domain.events import DomainEvent
 
-SAVINGS_FORMULA_VERSION = "finance-savings-v1"
+SAVINGS_FORMULA_VERSION = "finance-savings-v2"
 
 
 class FinanceProjectionError(ValueError):
@@ -401,23 +401,20 @@ def summarize_month(
         for entry in outstanding_recurring
         if entry.direction == EntryDirection.EXPENSE
     )
-    due_obligations = [
+    outstanding_obligations = [
         obligation
         for obligation in projection.obligations.values()
         if not obligation.settled
-        and (
-            obligation.due_on is None
-            or month_start <= obligation.due_on <= month_end
-        )
+        and (obligation.due_on is None or obligation.due_on <= month_end)
     ]
     receivable = sum(
         item.outstanding_minor_units
-        for item in due_obligations
+        for item in outstanding_obligations
         if item.direction == ObligationDirection.RECEIVABLE
     )
     payable = sum(
         item.outstanding_minor_units
-        for item in due_obligations
+        for item in outstanding_obligations
         if item.direction == ObligationDirection.PAYABLE
     )
     actual_savings = income - expense
@@ -439,7 +436,7 @@ def summarize_month(
             {
                 *(entry.source_event_id for entry in transactions),
                 *(entry.source_event_id for entry in outstanding_recurring),
-                *(entry.source_event_id for entry in due_obligations),
+                *(entry.source_event_id for entry in outstanding_obligations),
                 *(
                     event_id
                     for status in budget_statuses

@@ -646,9 +646,10 @@ function DashboardGuideDialog({ onClose }: { onClose: () => void }) {
         <article>
           <strong>Projected savings</strong>
           <p>
-            Actual savings adjusted for unmatched recurring items and confirmed
-            receivables or payables due this month. This is the Cash flow
-            chart&apos;s Savings bar.
+            Actual savings adjusted for unmatched recurring items and
+            outstanding confirmed receivables or payables due by this month,
+            including overdue amounts. This is the Cash flow chart&apos;s
+            Savings bar.
           </p>
         </article>
         <article>

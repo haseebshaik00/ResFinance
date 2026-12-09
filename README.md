@@ -18,7 +18,7 @@ ResFinance brings **Personal Finance**, **Friends & Groups**, and **Crypto Intel
 
 ### Personal Finance
 
-Track income, expenses, budgets, recurring items, and available savings. Smart Savings Insights explains financial activity using evidence from the user's records.
+Track income, expenses, budgets, recurring items, and available savings. Outstanding group receivables and payables remain in monthly savings projections from their due month until settled. Smart Savings Insights explains financial activity using evidence from the user's records.
 
 ![Personal Finance dashboard with savings, transactions, and budgets](blog/assets/images/ResFinance/10-Personal-Finance.png)
 
