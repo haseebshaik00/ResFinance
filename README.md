@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="blog/2026-12-04-ResFinance.md">Read the project story</a> ·
+  <a href="blog/2026-12-09-ResFinance.md">Read the project story</a> ·
   <a href="docs/local-demo-runbook.md">Run the local demo</a> ·
   <a href="docs/ResFinance-Current-Status.md">See current status</a>
 </p>
@@ -44,7 +44,7 @@ Explore seven-day BTC, ETH, and SOL research forecasts, a wallet-scoped risk pro
 4. **Apache ResilientDB** is the sole persistent application and research store. Sensitive records are encrypted, and append-only events can rebuild financial projections.
 5. The **MSPCIFormer adaptation** supports seven-day research forecasts and risk-aware, read-only allocation scenarios.
 
-The [full project article](blog/2026-12-04-ResFinance.md) walks through the architecture, research, end-to-end journey, and additional screenshots. The same article is also available on [Medium](https://medium.com/@haseebshaik00/resfinance-57064e9a54ef).
+The [full project article](blog/2026-12-09-ResFinance.md) walks through the architecture, research, end-to-end journey, and additional screenshots.
 
 ## Run and verify locally
 

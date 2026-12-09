@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
-ARTICLE = ROOT / "2026-12-07-ResFinance.md"
+ARTICLE = ROOT / "2026-12-09-ResFinance.md"
 STYLESHEET = ROOT / "preview.css"
 ASSETS = ROOT / "assets"
 
