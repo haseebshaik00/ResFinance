@@ -1,0 +1,23 @@
+{
+  "assets": [
+    "BTC",
+    "ETH",
+    "SOL"
+  ],
+  "completed_at_utc": "2026-12-12T16:06:54.000629Z",
+  "current_cutoff_date": "2026-12-11",
+  "execution_mode": "market-ingestion-only",
+  "inference_refresh": "The active Phase 1 checkpoint refreshes on the next forecast read.",
+  "market_data_ingested": true,
+  "market_history_start": "2020-04-10",
+  "provider_receipt": {
+    "attempt_id": "crypto-market-refresh-f22826b5fc2d4f2cb9c105603331e63e",
+    "deduplicated_count": 0,
+    "inserted_count": 7311,
+    "observation_count": 7311,
+    "observation_set_sha256": "93f9bebad06405e4c0dd8d5c0281aa9c1fa24b86907770c376349c920278a015",
+    "provider": "coin-metrics"
+  },
+  "schema_version": 2,
+  "scope": "daily-market-only-refresh-for-mspciformer-vasa-inference"
+}
